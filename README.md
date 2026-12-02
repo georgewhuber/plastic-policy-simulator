@@ -2,7 +2,7 @@
 
 A teaching and screening tool that shows what different plastic laws change: plastic reaching the ocean, climate emissions, the cost to households, jobs, recycling rates by material, microplastics, and household sorting time. It covers California, Oregon, Colorado and Wisconsin, plus programs abroad and a comparison with South Korea.
 
-**Live site:** https://YOUR-USERNAME.github.io/plastic-policy-simulator/
+**Live site:** https://georgewhuber.github.io/plastic-policy-simulator/
 
 The whole site is one self-contained file, `index.html`, so it runs in any browser without a server or an account.
 
