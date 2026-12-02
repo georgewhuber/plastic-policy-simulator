@@ -39,3 +39,8 @@ Each message also includes the site version, the state, the page section, and a 
 1. Open `index.html` → **History**.
 2. Open the version you want and download it with **Raw**.
 3. Upload it again as above.
+
+## License
+Copyright (c) 2026 George W. Huber. All rights reserved.
+
+You may view and use the website, and cite or link to it. You may not copy, modify, redistribute or reuse the code or content without written permission. See [LICENSE](LICENSE), and ask for permission at gwhuber@wisc.edu.
