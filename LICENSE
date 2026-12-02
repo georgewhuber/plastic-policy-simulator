@@ -1,0 +1,21 @@
+Copyright (c) 2026 George W. Huber. All rights reserved.
+
+Plastic Policy Simulator
+https://github.com/georgewhuber/plastic-policy-simulator
+
+This repository and the website it publishes (https://georgewhuber.github.io/plastic-policy-simulator/) are protected by copyright. That includes the source code, the model, the text, the data compilations, the figures and the photographs.
+
+Permitted without asking:
+- Viewing and using the website in a web browser for personal, educational or research purposes.
+- Citing or linking to the website, and quoting short excerpts with attribution, for example: Huber, G. W. (2026). Plastic Policy Simulator. University of Wisconsin-Madison. https://georgewhuber.github.io/plastic-policy-simulator/
+
+Not permitted without prior written permission from the copyright holder:
+- Copying, reproducing, modifying, adapting, translating or creating derivative works from the code or content.
+- Distributing, publishing, hosting, mirroring, sublicensing or selling the code or content, in whole or in part.
+- Using the code, model or content in any other software, website, product, publication or service, whether commercial or non-commercial.
+
+Making this repository public on GitHub does not grant any license beyond the rights that GitHub's Terms of Service give other GitHub users, namely to view the repository and fork it on GitHub. A fork does not carry any right to use, modify or distribute the code outside GitHub.
+
+To request permission, contact George W. Huber, Department of Chemical and Biological Engineering, University of Wisconsin-Madison, at gwhuber@wisc.edu.
+
+THE SOFTWARE AND CONTENT ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THE SIMULATOR IS A TEACHING AND SCREENING TOOL, NOT A REGULATORY ANALYSIS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE OR CONTENT.
