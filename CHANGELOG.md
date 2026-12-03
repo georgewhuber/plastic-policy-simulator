@@ -7,6 +7,7 @@
 - Waste pickers: how many there are, what they pick, their risks, and how they organize (IAWP, WIEGO, MNCR, ARB, SWaCH).
 - Material from the CBE 562 course readings (Li et al. 2022; Understanding Plastics Recycling, chapter 7; the Landfills lecture) and a calculator for how much PET a waste picker must collect to earn a minimum wage.
 - Policy section, discussion questions, 6 vocabulary terms and references 85–102.
+- Four landfill photos by Craig H. Benson (UW–Madison): two U.S. open dumps from before RCRA and two modern engineered landfill photos (a geomembrane-lined cell and the working face), credited to him on the page.
 
 ## 2026.12.02 (update): license
 - Added `LICENSE`: all rights reserved. Viewing, using, citing and linking to the site are allowed; copying, modifying or reusing the code or content needs written permission.
