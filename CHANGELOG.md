@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.03 (update): reviewer comments from Charles
+- Wording: "places without garbage collection" is now "places with underdeveloped waste collection systems" (The story, Simulator, Developing world).
+- Wording: "Plastic is usually the cheapest packaging material."
+- New **Plastic waste per person** result on the Simulator: kg per person and per household, with packaging, landfilled and recycled amounts.
+- New panel on the Simulator, **Where the state's ocean plastic comes from**: each source (beverage containers, food packaging, film and bags, durable products, exported scrap, tire wear, laundry fibers), who makes or handles it, and how your bill changes it.
+- Household costs now use each state's household size from the U.S. Census (CA 2.86, OR 2.43, CO 2.45, WI 2.35 people) instead of 2.9 for every state.
+- 2 assumptions and reference 119.
+
+## 2026.12.03 (update): UN plastics treaty
+- New **UN treaty** tab: where the talks stand (as of December 3, 2026), a timeline from UNEA resolution 5/14 (2022) to INC-5.4 (March 2027), the main disputes (production, products and chemicals, voting, finance, health and scope, workers), and who stands where.
+- OECD (2024) scenarios to 2040: no treaty, only rich countries act, a waste-management treaty, and a full life-cycle treaty.
+- Calculator for a global fee on new (primary) plastic.
+- New lever in section 10, **UN plastics treaty**, which shows the OECD projection in a world results card. It does not change the California results.
+- 7 vocabulary terms, 1 assumption, 1 data gap, and references 103–118.
+
 ## 2026.12.03: Developing world tab
 - New **Developing world** tab with George Huber's photo of plastic dumped in a field in Guatemala (2023).
 - Key numbers on uncollected waste, open burning, open dumping and waste pickers.
