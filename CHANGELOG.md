@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.03: Developing world tab
+- New **Developing world** tab with George Huber's photo of plastic dumped in a field in Guatemala (2023).
+- Key numbers on uncollected waste, open burning, open dumping and waste pickers.
+- Why a 20-cent weekly collection fee matters, the Las Vacas–Motagua river example, and a comparison of open dumps with sanitary landfills.
+- Waste pickers: how many there are, what they pick, their risks, and how they organize (IAWP, WIEGO, MNCR, ARB, SWaCH).
+- Material from the CBE 562 course readings (Li et al. 2022; Understanding Plastics Recycling, chapter 7; the Landfills lecture) and a calculator for how much PET a waste picker must collect to earn a minimum wage.
+- Policy section, discussion questions, 6 vocabulary terms and references 85–102.
+
 ## 2026.12.02 (update): license
 - Added `LICENSE`: all rights reserved. Viewing, using, citing and linking to the site are allowed; copying, modifying or reusing the code or content needs written permission.
 - Added a copyright line to the site footer.
