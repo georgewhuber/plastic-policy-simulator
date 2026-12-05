@@ -2,7 +2,8 @@
 
 ## 2026.12.05: simple view and class feedback
 Changes based on the CBE 562 in-class activity (December 3, 2026).
-- **Simple view (new default):** the Simulator opens with the most common policies (packaging, bag and straw bans; deposits; producer responsibility; recycled content; plastic tax; storm-drain capture; scrap export ban) and four main results (ocean plastic, CO₂, cost to households, waste-management jobs). "Full" shows every policy and result, and the choice is remembered.
+- **Simple view (new default):** the Simulator opens with the most common policies (packaging, bag and straw bans; deposits; producer responsibility; recycled content; plastic tax; storm-drain capture; scrap export ban) and the main results: the state's ocean plastic, CO₂, cost to households and waste-management jobs, next to plastic entering the world's ocean for scale. "Full" shows every policy and result, and the choice is remembered.
+- The "Today" summary gives the state's share of plastic entering the world's ocean (California: 0.06%).
 - **Plain-language summary** above the results, for example: "Your bill keeps 2 t of plastic a year out of the ocean and cuts CO₂ by 0.63 Mt a year; each household pays about $116 more a year."
 - **Cost by policy:** the household cost card lists what each policy adds or saves on its own, the overlap between policies, and the extra sorting time (not counted in dollars).
 - **Confidence in plain words:** "Well measured", "Fairly sure" and "Rough estimate" replace High, Medium and Low. Tap or click a rating to see why (works on phones).

@@ -45,8 +45,7 @@ header.top .lede{max-width:75ch;color:var(--muted)}
 .preset-desc{margin:6px 0 0;max-width:90ch;min-height:1.2em}
 .simple-only{display:none}
 #view-sim.simple .simple-only{display:block}
-#view-sim.simple .bench>section.panel,#view-sim.simple .bench>.two,#view-sim.simple .hgroup.glob,#view-sim.simple .hcard.adv,#view-sim.simple .hsep{display:none}
-#view-sim.simple .hgroups{grid-template-columns:minmax(0,1fr)}
+#view-sim.simple .bench>section.panel,#view-sim.simple .bench>.two,#view-sim.simple .hcard.adv,#view-sim.simple .hsep{display:none}
 #view-sim.simple .desk details.nocore,#view-sim.simple .desk .ctl-group>:not(.core),#view-sim.simple .desk .help{display:none}
 .morebox{border:1px dashed var(--line);border-radius:var(--r);padding:10px 12px;font-size:.86rem;color:var(--muted)}
 .morebox p{margin:0 0 8px}
@@ -761,7 +760,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <span class="eyebrow">View</span>
     <button class="chip" data-view="simple" aria-pressed="true">Simple</button>
     <button class="chip" data-view="full" aria-pressed="false">Full (all policies and results)</button>
-    <span class="note" id="view-note">Simple view shows the most common policies and the four main results.</span>
+    <span class="note" id="view-note">Simple view shows the most common policies and the main results.</span>
   </div>
   <div class="presets" role="group" aria-label="Scenario presets">
     <span class="eyebrow" style="margin-right:4px">Scenarios</span>
@@ -1046,7 +1045,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 
 <main class="bench">
   <section class="hgroups" aria-label="Headline outcomes" id="headline"></section>
-  <div class="simple-only morebox"><p>Simple view shows the four main results. The full view adds microplastics, materials, recycling rates, where ocean plastic comes from, maps, costs and jobs in detail.</p><button class="chip" data-view="full">Show all results</button></div>
+  <div class="simple-only morebox"><p>Simple view shows the main results. The full view adds microplastics, materials, recycling rates, where ocean plastic comes from, maps, costs and jobs in detail.</p><button class="chip" data-view="full">Show all results</button></div>
   <section class="panel" aria-labelledby="more-h">
     <div><h2 id="more-h">More results</h2><p class="sub">Materials, recycling, jobs and packaging cost. Each tile is tagged <span class="ktag st">State</span> for results of state regulations or <span class="ktag gl">Global</span> for world totals and programs abroad.</p></div>
     <div class="kpis" id="kpis"></div>
@@ -2723,13 +2722,13 @@ function hsum(S) {
   const hh = totCost(S) / POP() * HHN(), hh0 = totCost(B) / POP() * HHN(), jobs = n => n.econ.landfillJobs + STAGES.reduce((a, st) => a + n.econ.stage[st[0]], 0);
   const j = jobs(S), j0 = jobs(B), tm = S.hhTime.min - B.hhTime.min;
   const changed = Math.abs(oc - oc0) >= 0.5 || Math.abs(g - g0) >= 0.005 || Math.abs(hh - hh0) >= 0.5 || Math.abs(j - j0) >= 1;
-  if (!changed) return `<div class="hsum"><b>Today in ${RN()}:</b> about ${f0(oc0)} t of plastic a year reaches the ocean from the state, making and disposing of packaging releases ${f2(g0)} Mt of CO₂, a household pays about $${f0(hh0)} a year for packaging, and ${f0(j0)} people work in waste management. Change a policy on the left to see what a law would do.</div>`;
+  if (!changed) return `<div class="hsum"><b>Today in ${RN()}:</b> about ${f0(oc0)} t of plastic a year reaches the ocean from the state (${(100 * B.caOcean / B.globalOcean).toFixed(2)}% of the ${f0(B.globalOcean)} kt entering the world's ocean), making and disposing of packaging releases ${f2(g0)} Mt of CO₂, a household pays about $${f0(hh0)} a year for packaging, and ${f0(j0)} people work in waste management. Change a policy on the left to see what a law would do.</div>`;
   const parts = [];
   if (Math.abs(oc - oc0) >= 0.5) parts.push(oc < oc0 ? `keeps ${f0(oc0 - oc)} t of plastic a year out of the ocean` : `adds ${f0(oc - oc0)} t of plastic a year to the ocean`);
   if (Math.abs(g - g0) >= 0.005) parts.push(g < g0 ? `cuts CO₂ by ${f2(g0 - g)} Mt a year` : `raises CO₂ by ${f2(g - g0)} Mt a year`);
   const name = ($('billName').value || '').trim();
   const onp = document.querySelector('[data-preset][aria-pressed="true"]'), lab = name ? name.replace(/[<>&]/g, '') : onp && onp.dataset.preset !== 'today' ? onp.textContent : 'Your bill';
-  return `<div class="hsum"><b>${lab}:</b> ${parts.length ? parts.join(' and ') + '; ' : ''}${Math.abs(hh - hh0) < 0.5 ? 'household costs do not change' : `each household pays about $${f0(Math.abs(hh - hh0))} ${hh > hh0 ? 'more' : 'less'} a year`}${tm >= 0.5 ? ` and spends ${f0(tm)} more minutes a week sorting` : ''}${Math.abs(j - j0) >= 1 ? `; waste-management jobs ${j > j0 ? 'rise' : 'fall'} by ${f0(Math.abs(j - j0))}` : ''}.</div>`;
+  return `<div class="hsum"><b>${lab}:</b> ${parts.length ? parts.join(' and ') + '; ' : ''}${Math.abs(hh - hh0) < 0.5 ? 'household costs do not change' : `each household pays about $${f0(Math.abs(hh - hh0))} ${hh > hh0 ? 'more' : 'less'} a year`}${tm >= 0.5 ? ` and spends ${f0(tm)} more minutes a week sorting` : ''}${Math.abs(j - j0) >= 1 ? `; waste-management jobs ${j > j0 ? 'rise' : 'fall'} by ${f0(Math.abs(j - j0))}` : ''}${S.subsidyAvoid + S.interceptAvoid >= 0.5 ? `. Programs abroad keep about ${f0(S.subsidyAvoid + S.interceptAvoid)} kt a year out of the world's ocean, ${f0((S.subsidyAvoid + S.interceptAvoid) * 1000 / Math.max(1, oc0))} times the state's own ocean plastic` : ''}.</div>`;
 }
 
 // ---------- headline outcomes ----------
@@ -2747,7 +2746,7 @@ function headline(S) {
   {
     const W = S.globalOcean, share = S.caOcean / W;
     const what = prevented > 0.5 ? `Programs abroad keep ${f0(prevented)} kt a year out of the ocean, about ${f0(prevented * 1000 / Math.max(1, S.caOcean * 1000))} times ${RN()}'s own ocean plastic.` :
-      `The world's ocean receives about ${f0(W * 1000 / Math.max(1, S.caOcean * 1000))} times more plastic than ${RN()} sends. Most comes from places with underdeveloped waste collection systems; the global levers (aid and river interceptors) act on it directly.`;
+      `The world's ocean receives about ${f0(W * 1000 / Math.max(1, S.caOcean * 1000))} times more plastic than ${RN()} sends. Most comes from places with underdeveloped waste collection systems, so state laws barely change it; programs abroad (aid and river interceptors, in the full view) act on it directly.`;
     const x = `<div class="scale" aria-label="${RN()} share of world ocean plastic"><span>World: ${f0(W)} kt</span><div class="bw"></div><span>${RN()}: ${f0(S.caOcean * 1000)} t (${(share * 100).toFixed(2)}%)</span><div class="bs" style="width:${Math.max(0.3, share * 100).toFixed(2)}%"></div></div>`;
     gl.push(["Plastic entering the world's ocean", `${f0(W)} kt`, `per year · ${({ meijer: 'rivers to ocean (Meijer 2021)', oecd: 'to rivers, lakes and ocean (OECD 2022)', pew: 'to the ocean (Pew 2020)' })[state.oceanData] || ''}`, delta(W, S.ocean0, true, f0, ' kt'), '', what, x]);
   }
@@ -2830,7 +2829,7 @@ function headline(S) {
     'About 100 kt a year of tire particles settle on the ocean from the air alone (Evangeliou et al. 2020), with more carried by rivers. The EU will limit tire wear for new passenger-car tire types from July 2028 (Euro 7).']);
   gl.push(['Microplastics: textile fibers worldwide', '200–500 kt', "per year into the world's ocean from washing synthetic clothes", '<span class="delta flat">not changed by state levers</span>', '',
     `Laundry is 16–35% of the microplastics released to the ocean (EEA 2022), equal to ${f0(20000 / Math.max(1, S.globalOcean))}–${f0(50000 / Math.max(1, S.globalOcean))}% of the larger plastic entering the world's ocean in the estimate above. About 2.9 Mt of fibers from washing clothes reached water between 1950 and 2016 (Gavigan et al. 2020).`]);
-  const CORE = /plastic reaching the ocean$|CO₂ emissions$|^Cost to households$|^Waste-management jobs$/;
+  const CORE = /plastic reaching the ocean$|CO₂ emissions$|^Cost to households$|^Waste-management jobs$|^Plastic entering the world's ocean$/;
   const card = ([t, v, unit, d, r, w, x]) => `<div class="hcard${CORE.test(t) ? '' : ' adv'}"><div class="eyebrow">${t}</div>${lvl(t)}<div class="hv">${v}</div><div class="u">${unit}</div>${d}${x || ''}<div class="hr">${r.replace(/^Range:\s+(kt\s+)?(?=<span)/, '')}</div><p class="hw">${w}</p></div>`;
   $('headline').innerHTML = hsum(S) + `<div class="hgroup"><header><span class="gtag">State regulations · ${RN()}</span><h2>What ${RN()}'s own laws change</h2><p class="note">From the state levers: bans, bags, deposits, EPR, mandates, pyrolysis, taxes, litter and exports.</p></header><div class="hcards">${cards.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics</b> (pieces smaller than 5 mm): about ${f1(S.tire.water + S.mf.water)} kt a year reach ${RN()}’s waterways, ${f1(S.tire.water)} kt from tires and ${f0(S.mf.water * 1000)} t from laundry. Levers: sections 6 and 7.</div>${cards.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>` +
     `<div class="hgroup glob"><header><span class="gtag">Global</span><h2>The world's ocean</h2><p class="note">World totals and the global levers: collection aid, river interceptors and ocean cleanup.</p></header><div class="hcards">${gl.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics worldwide</b> (pieces smaller than 5 mm)</div>${gl.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>`;
@@ -3296,7 +3295,7 @@ function setView(v, save) {
   const simple = v !== 'full', sim = $('view-sim');
   sim.classList.toggle('simple', simple);
   document.querySelectorAll('[data-view]').forEach(b => { if (b.closest('.viewbar')) b.setAttribute('aria-pressed', String((b.dataset.view === 'simple') === simple)); });
-  $('view-note').textContent = simple ? 'Simple view shows the most common policies and the four main results.' : 'Full view shows all 10 policy sections and every result.';
+  $('view-note').textContent = simple ? 'Simple view shows the most common policies and the main results.' : 'Full view shows all 10 policy sections and every result.';
   if (simple) document.querySelectorAll('.desk details:not(.nocore)').forEach(d => { d.open = true; });
   if (save) { try { localStorage.setItem('pps-view', simple ? 'simple' : 'full'); } catch (e) {} }
 }
