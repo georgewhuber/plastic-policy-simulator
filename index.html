@@ -40,6 +40,31 @@ p{margin:0}
 header.top{display:grid;gap:10px;margin-bottom:16px}
 header.top .lede{max-width:75ch;color:var(--muted)}
 .presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.viewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.chip[aria-pressed="true"][data-view]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.preset-desc{margin:6px 0 0;max-width:90ch;min-height:1.2em}
+.simple-only{display:none}
+#view-sim.simple .simple-only{display:block}
+#view-sim.simple .bench>section.panel,#view-sim.simple .bench>.two,#view-sim.simple .hgroup.glob,#view-sim.simple .hcard.adv,#view-sim.simple .hsep{display:none}
+#view-sim.simple .hgroups{grid-template-columns:minmax(0,1fr)}
+#view-sim.simple .desk details.nocore,#view-sim.simple .desk .ctl-group>:not(.core),#view-sim.simple .desk .help{display:none}
+.morebox{border:1px dashed var(--line);border-radius:var(--r);padding:10px 12px;font-size:.86rem;color:var(--muted)}
+.morebox p{margin:0 0 8px}
+.morebox .hidnote{color:var(--warn);font-weight:600}
+.desk .morebox{margin:10px}
+.mixoff{display:none;font-size:.78rem;color:var(--warn);margin:4px 0 0}
+.mix.off input{opacity:.45;cursor:not-allowed}
+.mix.off+.mixoff{display:block}
+.hsum{grid-column:1/-1;background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem;line-height:1.45}
+.lvwrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;justify-self:start}
+button.lvl{background:none;font-family:inherit;cursor:pointer}
+button.lvl::after{content:" ⓘ";font-weight:400}
+.lvwhy{font-size:.76rem;line-height:1.35;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:42ch}
+.cbk{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem}
+.cbk li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted var(--line)}
+.cbk li b{font-family:var(--f-mono);white-space:nowrap}
+.cbk li.tot{border-bottom:0;font-weight:700}
+.cbk li.time{color:var(--muted);border-bottom:0}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 .82rem var(--f-body);cursor:pointer}
 .chip:hover{border-color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -732,6 +757,12 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <input id="codeBox" class="gsearch code" placeholder="Paste a scenario code" aria-label="Scenario code">
     <button class="chip" id="loadCode">Load</button><span class="note" id="codeMsg"></span>
   </div>
+  <div class="viewbar" role="group" aria-label="How much to show">
+    <span class="eyebrow">View</span>
+    <button class="chip" data-view="simple" aria-pressed="true">Simple</button>
+    <button class="chip" data-view="full" aria-pressed="false">Full (all policies and results)</button>
+    <span class="note" id="view-note">Simple view shows the most common policies and the four main results.</span>
+  </div>
   <div class="presets" role="group" aria-label="Scenario presets">
     <span class="eyebrow" style="margin-right:4px">Scenarios</span>
     <button class="chip" data-preset="today" aria-pressed="true">Today</button>
@@ -741,6 +772,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <button class="chip" data-preset="korea">South Korea-style system</button>
     <button class="chip" data-preset="abroad">Fund prevention abroad</button>
   </div>
+  <p class="note preset-desc" id="preset-desc" aria-live="polite"></p>
 
 <div class="grid" style="margin-top:14px">
 <aside class="desk" aria-label="Policy levers">
@@ -760,6 +792,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
           <label for="subAlu">Alum.<input type="number" id="subAlu" min="0" max="100"></label>
           <label for="subReuse">Reuse/none<input type="number" id="subReuse" min="0" max="100"></label>
         </div>
+        <p class="mixoff" id="mix-off">Move the ban slider above 0% to use these boxes. With no ban, nothing is replaced.</p>
         <p class="help">Per kg of plastic replaced: 2.5 kg paper, 16 kg glass or 1.2 kg aluminum, based on typical container weights.</p>
       </div>
       <div class="ctl">
@@ -1008,16 +1041,18 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
       </div>
     </div>
   </details>
+  <div class="simple-only morebox"><p class="hidnote" id="hid-note" hidden></p><p>Simple view shows 5 of the 10 policy sections. Microplastics, bio-based plastics, Korea-style sorting and programs abroad are in the full view.</p><button class="chip" data-view="full">Show all policies</button></div>
 </aside>
 
 <main class="bench">
   <section class="hgroups" aria-label="Headline outcomes" id="headline"></section>
+  <div class="simple-only morebox"><p>Simple view shows the four main results. The full view adds microplastics, materials, recycling rates, where ocean plastic comes from, maps, costs and jobs in detail.</p><button class="chip" data-view="full">Show all results</button></div>
   <section class="panel" aria-labelledby="more-h">
     <div><h2 id="more-h">More results</h2><p class="sub">Materials, recycling, jobs and packaging cost. Each tile is tagged <span class="ktag st">State</span> for results of state regulations or <span class="ktag gl">Global</span> for world totals and programs abroad.</p></div>
     <div class="kpis" id="kpis"></div>
   </section>
   <section class="panel" aria-labelledby="conf-h">
-    <div><h2 id="conf-h">How confident are these estimates?</h2><p class="sub">Each result has a confidence rating. <span class="lvl h">High</span> measured data, or several studies that agree within about 25%. <span class="lvl m">Medium</span> a peer-reviewed estimate or a model checked against data, likely right within a factor of about 2. <span class="lvl l">Low</span> a rough estimate built on assumptions, or studies that disagree by more than a factor of 2. Hover over a rating to see why. The separate “direction clear / uncertain” tags say whether the uncertainty runs agree that a result goes up or down.</p></div>
+    <div><h2 id="conf-h">How confident are these estimates?</h2><p class="sub">Each result says how sure we are, in plain words. <span class="lvl h">Well measured</span> (high confidence): measured data, or several studies that agree within about 25%. <span class="lvl m">Fairly sure</span> (medium): a peer-reviewed estimate or a model checked against data, likely right within a factor of about 2. <span class="lvl l">Rough estimate</span> (low): built on assumptions, or studies that disagree by more than a factor of 2. Tap or click a rating to see why. The separate “direction clear / uncertain” tags say whether the uncertainty runs agree that a result goes up or down.</p></div>
     <details><summary>Reasons for each rating</summary><div class="tablewrap"><table class="data" id="conf-table"></table></div></details>
   </section>
 
@@ -1228,7 +1263,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <p class="note" id="fb-msg2"></p>
   </form>
 </dialog>
-<footer><span class="ver">Version 2026.12.03</span> · © 2026 George W. Huber. All rights reserved; reuse of the code or content requires written permission. · <a href="#" data-fb="1">Send feedback or data</a><span id="ghlinks"></span> · Plastic Policy Simulator · built for CBE 562, Plastic Recycling, University of Wisconsin–Madison (Prof. George W. Huber). A teaching and screening tool, not a regulatory analysis. Values marked "assumption" are estimates; see the ranges and the expert section.</footer>
+<footer><span class="ver">Version 2026.12.05</span> · © 2026 George W. Huber. All rights reserved; reuse of the code or content requires written permission. · <a href="#" data-fb="1">Send feedback or data</a><span id="ghlinks"></span> · Plastic Policy Simulator · built for CBE 562, Plastic Recycling, University of Wisconsin–Madison (Prof. George W. Huber). A teaching and screening tool, not a regulatory analysis. Values marked "assumption" are estimates; see the ranges and the expert section.</footer>
 </div>
 
 <script>
@@ -2458,7 +2493,7 @@ function korea() {
   $('kr-ca-rate').textContent = `This model: ${pc(B.physRecRate)} of ${RN()}'s plastic packaging physically recycled; U.S. plastic overall about 9% (EPA 2018)`;
 }
 // ---------- feedback by email (subject tag [PPS-FEEDBACK] for filtering) ----------
-const APP_VERSION = '2026.12.03', FB_TO = 'gwhuber@wisc.edu';
+const APP_VERSION = '2026.12.05', FB_TO = 'gwhuber@wisc.edu';
 const FB_TAG = { data: 'DATA', error: 'ERROR', idea: 'IDEA', comment: 'COMMENT' };
 const TAB_NAME = { story: 'The story', sim: 'Simulator', score: 'Scorecard', learn: 'Learn', korea: 'South Korea', dev: 'Developing world', treaty: 'UN treaty', gaps: 'Data gaps', brief: 'Bill brief' };
 function openFeedback(o) {
@@ -2656,7 +2691,46 @@ const CONF_LV = [
   [/Cost-effectiveness/i, 'l', 'Cost-effectiveness', 'Divides one uncertain number (cost) by another (tonnes avoided), so errors compound.'],
 ];
 const LVN = { h: 'High', m: 'Medium', l: 'Low' };
-function lvl(title) { const c = CONF_LV.find(x => x[0].test(title)); return c ? `<span class="lvl ${c[1]}" title="${c[3]}">Confidence: ${LVN[c[1]]}</span>` : ''; }
+const LVW = { h: 'Well measured', m: 'Fairly sure', l: 'Rough estimate' };
+const LVD = { h: 'High confidence: measured data, or several studies that agree within about 25%.', m: 'Medium confidence: likely right within about a factor of 2.', l: 'Low confidence: a rough estimate that could be off by more than a factor of 2.' };
+function lvl(title) { const c = CONF_LV.find(x => x[0].test(title)); return c ? `<span class="lvwrap"><button type="button" class="lvl ${c[1]}" aria-expanded="false" title="Tap to see why">${LVW[c[1]]}</button><span class="lvwhy" hidden><b>${LVD[c[1]]}</b> ${c[3]}</span></span>` : ''; }
+document.addEventListener('click', e => { const b = e.target.closest('button.lvl'); if (!b) return; const w = b.nextElementSibling; if (!w) return; const open = w.hidden; w.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
+
+// ---------- plain-language summary and cost by policy ----------
+const CORE_IDS = ['ban', 'subFiber', 'bag', 'straw', 'deposit', 'eprReduce', 'eprRecycle', 'rcMandate', 'tax', 'capture', 'exportBan'];
+const POLICY_GROUPS = [
+  ['Packaging ban', ['ban', 'subFiber', 'subGlass', 'subAlu', 'subReuse']], ['Checkout bag law', ['bag']], ['Straw law', ['straw']],
+  ['Bottle and can deposit', ['deposit', 'depositExpand']], ['Producer responsibility (EPR)', ['eprReduce', 'eprRecycle', 'eprCompliance', 'feeShift', 'ppmf']],
+  ['Recycled content and advanced recycling', ['rcMandate', 'chemCap', 'massBalance', 'pyroEF']], ['Plastic packaging tax', ['tax', 'taxToGlobal']],
+  ['Litter and storm drains', ['capture', 'litterEnf']], ['Scrap export ban', ['exportBan']], ['Laundry microfiber filters', ['mfFilter', 'mfWwtp']],
+  ['Tire standard and stormwater', ['tireStd', 'stormTreat']], ['Bio-based and compostable rules', ['bioContent', 'compostReq', 'compostAccess']],
+  ['Korea-style sorting', ['payt', 'sortEnf', 'petSep']], ['Programs abroad', ['gSubsidy', 'gTarget', 'gInterceptors', 'gCleanup']]];
+function costByPolicy(S) {
+  const d = diffFromBase(state), B = BASE, per = X => totCost(X) / POP() * HHN(), b0 = per(B), out = [];
+  let sum = 0;
+  POLICY_GROUPS.forEach(([n, keys]) => {
+    const pick = {}; keys.forEach(k => { if (k in d) pick[k] = d[k]; });
+    if (!Object.keys(pick).length) return;
+    const v = per(RUN(Object.assign({}, regionBase(), pick))) - b0; sum += v;
+    if (Math.abs(v) >= 0.5) out.push([n, v]);
+  });
+  const tot = per(S) - b0, rest = tot - sum;
+  if (Math.abs(rest) >= 0.5 && out.length) out.push(['Policies working together (overlap)', rest]);
+  return { rows: out.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])), tot };
+}
+function hsum(S) {
+  const B = BASE, oc = S.caOcean * 1000, oc0 = B.caOcean * 1000, g = S.ghg.total / 1000, g0 = B.ghg.total / 1000;
+  const hh = totCost(S) / POP() * HHN(), hh0 = totCost(B) / POP() * HHN(), jobs = n => n.econ.landfillJobs + STAGES.reduce((a, st) => a + n.econ.stage[st[0]], 0);
+  const j = jobs(S), j0 = jobs(B), tm = S.hhTime.min - B.hhTime.min;
+  const changed = Math.abs(oc - oc0) >= 0.5 || Math.abs(g - g0) >= 0.005 || Math.abs(hh - hh0) >= 0.5 || Math.abs(j - j0) >= 1;
+  if (!changed) return `<div class="hsum"><b>Today in ${RN()}:</b> about ${f0(oc0)} t of plastic a year reaches the ocean from the state, making and disposing of packaging releases ${f2(g0)} Mt of CO₂, a household pays about $${f0(hh0)} a year for packaging, and ${f0(j0)} people work in waste management. Change a policy on the left to see what a law would do.</div>`;
+  const parts = [];
+  if (Math.abs(oc - oc0) >= 0.5) parts.push(oc < oc0 ? `keeps ${f0(oc0 - oc)} t of plastic a year out of the ocean` : `adds ${f0(oc - oc0)} t of plastic a year to the ocean`);
+  if (Math.abs(g - g0) >= 0.005) parts.push(g < g0 ? `cuts CO₂ by ${f2(g0 - g)} Mt a year` : `raises CO₂ by ${f2(g - g0)} Mt a year`);
+  const name = ($('billName').value || '').trim();
+  const onp = document.querySelector('[data-preset][aria-pressed="true"]'), lab = name ? name.replace(/[<>&]/g, '') : onp && onp.dataset.preset !== 'today' ? onp.textContent : 'Your bill';
+  return `<div class="hsum"><b>${lab}:</b> ${parts.length ? parts.join(' and ') + '; ' : ''}${Math.abs(hh - hh0) < 0.5 ? 'household costs do not change' : `each household pays about $${f0(Math.abs(hh - hh0))} ${hh > hh0 ? 'more' : 'less'} a year`}${tm >= 0.5 ? ` and spends ${f0(tm)} more minutes a week sorting` : ''}${Math.abs(j - j0) >= 1 ? `; waste-management jobs ${j > j0 ? 'rise' : 'fall'} by ${f0(Math.abs(j - j0))}` : ''}.</div>`;
+}
 
 // ---------- headline outcomes ----------
 function headline(S) {
@@ -2694,8 +2768,11 @@ function headline(S) {
     const hh0 = totCost(B) / POP() * HHN(), hh = totCost(S) / POP() * HHN(), d = u.hh.c;
     const what = Math.abs(d) < 0.5 ? `Packaging and related programs cost a household about $${f0(hh0)} a year.` :
       `${d > 0 ? 'Costs' : 'Saves'} a household about $${f0(Math.abs(d))} a year, ${(100 * Math.abs(d) / hh0).toFixed(1)}% of what it spends on packaging, assuming costs are passed on.`;
+    const cb = costByPolicy(S), tm = S.hhTime.min - B.hhTime.min, tv = S.hhTime.val - B.hhTime.val;
+    const sg = v => (v > 0 ? '+' : '−') + '$' + f0(Math.abs(v));
+    const cx = cb.rows.length || tm >= 0.5 ? `<ul class="cbk" aria-label="Change in household cost by policy">${cb.rows.map(([n, v]) => `<li><span>${n}</span><b>${sg(v)}</b></li>`).join('')}${cb.rows.length ? `<li class="tot"><span>Total change</span><b>${sg(cb.tot)}/yr</b></li>` : ''}${tm >= 0.5 ? `<li class="time"><span>Plus sorting time: +${f0(tm)} min/week per household (≈$${f0(tv)}/yr of time, not in the dollars above)</span></li>` : ''}</ul>` : '';
     cards.push(['Cost to households', `$${f0(hh)}`, 'per household per year (packaging, programs, aid)', delta(hh, hh0, true, v => '$' + f0(v)),
-      Math.abs(d) > 0.5 ? `Range: ${rng(u.hh, v => '$' + f0(v))} ${conf(u.hh)}` : '', what]);
+      Math.abs(d) > 0.5 ? `Range: ${rng(u.hh, v => '$' + f0(v))} ${conf(u.hh)}` : '', what, cx]);
   }  {
     const pp = S.plastic / POP(), pp0 = B.plastic / POP(), hhn = HHN(), lf = S.landfill / POP(), rc = S.collected / POP(), pk = S.packaging / POP();
     const x = `<ul class="jl"><li><span>Per household (${hhn.toFixed(2)} people)</span><b>${f0(pp * hhn)} kg/yr</b></li><li><span>Packaging, per person</span><b>${f0(pk)} kg/yr</b></li><li><span>Landfilled or burned, per person</span><b>${f0(lf + S.wte / POP())} kg/yr</b></li><li><span>Collected for recycling, per person</span><b>${f1(rc)} kg/yr</b></li></ul>`;
@@ -2753,8 +2830,9 @@ function headline(S) {
     'About 100 kt a year of tire particles settle on the ocean from the air alone (Evangeliou et al. 2020), with more carried by rivers. The EU will limit tire wear for new passenger-car tire types from July 2028 (Euro 7).']);
   gl.push(['Microplastics: textile fibers worldwide', '200–500 kt', "per year into the world's ocean from washing synthetic clothes", '<span class="delta flat">not changed by state levers</span>', '',
     `Laundry is 16–35% of the microplastics released to the ocean (EEA 2022), equal to ${f0(20000 / Math.max(1, S.globalOcean))}–${f0(50000 / Math.max(1, S.globalOcean))}% of the larger plastic entering the world's ocean in the estimate above. About 2.9 Mt of fibers from washing clothes reached water between 1950 and 2016 (Gavigan et al. 2020).`]);
-  const card = ([t, v, unit, d, r, w, x]) => `<div class="hcard"><div class="eyebrow">${t}</div>${lvl(t)}<div class="hv">${v}</div><div class="u">${unit}</div>${d}${x || ''}<div class="hr">${r.replace(/^Range:\s+(kt\s+)?(?=<span)/, '')}</div><p class="hw">${w}</p></div>`;
-  $('headline').innerHTML = `<div class="hgroup"><header><span class="gtag">State regulations · ${RN()}</span><h2>What ${RN()}'s own laws change</h2><p class="note">From the state levers: bans, bags, deposits, EPR, mandates, pyrolysis, taxes, litter and exports.</p></header><div class="hcards">${cards.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics</b> (pieces smaller than 5 mm): about ${f1(S.tire.water + S.mf.water)} kt a year reach ${RN()}’s waterways, ${f1(S.tire.water)} kt from tires and ${f0(S.mf.water * 1000)} t from laundry. Levers: sections 6 and 7.</div>${cards.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>` +
+  const CORE = /plastic reaching the ocean$|CO₂ emissions$|^Cost to households$|^Waste-management jobs$/;
+  const card = ([t, v, unit, d, r, w, x]) => `<div class="hcard${CORE.test(t) ? '' : ' adv'}"><div class="eyebrow">${t}</div>${lvl(t)}<div class="hv">${v}</div><div class="u">${unit}</div>${d}${x || ''}<div class="hr">${r.replace(/^Range:\s+(kt\s+)?(?=<span)/, '')}</div><p class="hw">${w}</p></div>`;
+  $('headline').innerHTML = hsum(S) + `<div class="hgroup"><header><span class="gtag">State regulations · ${RN()}</span><h2>What ${RN()}'s own laws change</h2><p class="note">From the state levers: bans, bags, deposits, EPR, mandates, pyrolysis, taxes, litter and exports.</p></header><div class="hcards">${cards.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics</b> (pieces smaller than 5 mm): about ${f1(S.tire.water + S.mf.water)} kt a year reach ${RN()}’s waterways, ${f1(S.tire.water)} kt from tires and ${f0(S.mf.water * 1000)} t from laundry. Levers: sections 6 and 7.</div>${cards.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>` +
     `<div class="hgroup glob"><header><span class="gtag">Global</span><h2>The world's ocean</h2><p class="note">World totals and the global levers: collection aid, river interceptors and ocean cleanup.</p></header><div class="hcards">${gl.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics worldwide</b> (pieces smaller than 5 mm)</div>${gl.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>`;
 }
 
@@ -3184,18 +3262,46 @@ const REFS = [
   ['U.S. Census Bureau. QuickFacts: persons per household, 2019–2023 (American Community Survey 5-year estimates).', 'https://www.census.gov/quickfacts/fact/table/CA,OR,CO,WI/HSD310223'],
 ];
 function staticTables() {
-  $('conf-table').innerHTML = `<thead><tr><th>Estimate</th><th>Confidence</th><th>Why</th></tr></thead><tbody>` + CONF_LV.map(c => `<tr><td>${c[2]}</td><td><span class="lvl ${c[1]}">${LVN[c[1]]}</span></td><td>${c[3]}</td></tr>`).join('') + '</tbody>';
+  $('conf-table').innerHTML = `<thead><tr><th>Estimate</th><th>Confidence</th><th>Why</th></tr></thead><tbody>` + CONF_LV.map(c => `<tr><td>${c[2]}</td><td><span class="lvl ${c[1]}">${LVW[c[1]]}</span> (${LVN[c[1]].toLowerCase()})</td><td>${c[3]}</td></tr>`).join('') + '</tbody>';
   $('assump').innerHTML = `<thead><tr><th>Input</th><th>Value</th><th>Basis</th><th>Ref.</th></tr></thead><tbody>` +
     ASSUMP.map(a => `<tr><td>${a[0]}</td><td class="mono">${a[1]}</td><td>${a[2]}</td><td class="mono">${a[3]}</td></tr>`).join('') + '</tbody>';
   $('refs').innerHTML = REFS.map(r => `<li>${r[0]}${r[1] ? ` <a href="${r[1]}" target="_blank" rel="noopener">Link</a>` : ''}</li>`).join('');
 }
 
 function render() {
-  readControls();
+  readControls(); syncMix();
+  { const d = diffFromBase(state), hid = POLICY_GROUPS.filter(([, keys]) => keys.some(k => k in d) && !keys.some(k => CORE_IDS.includes(k))).map(g => g[0]), hn = $('hid-note');
+    if (hn) { hn.hidden = !hid.length; hn.textContent = hid.length ? `This scenario also uses policies shown only in the full view: ${hid.join(', ')}.` : ''; } }
   const S = RUN(state);
   headline(S); kpis(S); oceanSrc(S); insights(S); matRates(S); means(S); sankey(S); charts(S); updateMap(S); globTable(S); costPanel(S); econ(S); stageJobs(S);
 }
-function markPreset(name) { document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === name))); }
+const PRESET_DESC = {
+  today: 'Today: the laws now in force in the state you picked. Start here, then change one policy at a time to see what it does.',
+  legislated: 'California laws: SB 54 makes producers cut single-use plastic packaging 25% and recycle 65% of it, SB 1053 ends plastic checkout bags, and AB 793 requires recycled content in bottles. Assumes producers meet 60% of their targets.',
+  neutral: 'Material-neutral recycling act: a 10¢ deposit on all drink containers, recycling and recycled-content targets that any material can meet, full trash capture on storm drains, and a ban on exporting plastic scrap.',
+  bans: 'Bans first: ban 25% of single-use plastic packaging, plastic bags and plastic straws, and replace the banned plastic mostly with paper and reusable items.',
+  korea: 'South Korea-style system: households pay for trash by the bag, must sort their waste into many bins with inspections and fines, and put clear PET bottles in their own bin.',
+  abroad: 'Fund prevention abroad: a 20¢/kg tax on plastic packaging pays for waste collection, river interceptors and ocean cleanup in other countries, plus storm-drain capture and an export ban at home. Most of its effect is outside the state.',
+};
+function markPreset(name) { document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === name))); const pd = $('preset-desc'); if (pd) pd.textContent = name && PRESET_DESC[name] ? PRESET_DESC[name] : 'Your own scenario. Pick a scenario above to see a ready-made example, or keep changing policies.'; }
+document.querySelectorAll('[data-preset]').forEach(b => { const show = () => { $('preset-desc').textContent = PRESET_DESC[b.dataset.preset] || ''; };
+  b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+  b.addEventListener('mouseleave', () => { const on = document.querySelector('[data-preset][aria-pressed="true"]'); $('preset-desc').textContent = on ? PRESET_DESC[on.dataset.preset] : 'Your own scenario. Pick a scenario above to see a ready-made example, or keep changing policies.'; }); });
+// replacement boxes only matter when something is banned
+function syncMix() { const off = !(+state.ban > 0), m = document.querySelector('.mix'); if (!m) return; m.classList.toggle('off', off); m.querySelectorAll('input').forEach(i => { i.disabled = off; }); }
+// simple / full view
+CORE_IDS.forEach(id => { const el = $(id); if (!el) return; let c = el; while (c.parentElement && !c.parentElement.classList.contains('ctl-group')) c = c.parentElement; c.classList.add('core'); });
+document.querySelectorAll('.desk details').forEach(d => { if (!d.querySelector('.core')) d.classList.add('nocore'); });
+function setView(v, save) {
+  const simple = v !== 'full', sim = $('view-sim');
+  sim.classList.toggle('simple', simple);
+  document.querySelectorAll('[data-view]').forEach(b => { if (b.closest('.viewbar')) b.setAttribute('aria-pressed', String((b.dataset.view === 'simple') === simple)); });
+  $('view-note').textContent = simple ? 'Simple view shows the most common policies and the four main results.' : 'Full view shows all 10 policy sections and every result.';
+  if (simple) document.querySelectorAll('.desk details:not(.nocore)').forEach(d => { d.open = true; });
+  if (save) { try { localStorage.setItem('pps-view', simple ? 'simple' : 'full'); } catch (e) {} }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; setView(b.dataset.view, true); if (!b.closest('.viewbar')) $('view-sim').scrollIntoView({ behavior: 'smooth' }); });
+{ let v = 'simple'; try { v = localStorage.getItem('pps-view') || 'simple'; } catch (e) {} setView(v, false); const on = document.querySelector('[data-preset][aria-pressed="true"]'); markPreset(on ? on.dataset.preset : null); }
 
 document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { setControls(PRESETS[b.dataset.preset]); markPreset(b.dataset.preset); render(); }));
 document.querySelector('.desk').addEventListener('input', () => { markPreset(null); render(); });

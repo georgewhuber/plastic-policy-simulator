@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.05: simple view and class feedback
+Changes based on the CBE 562 in-class activity (December 3, 2026).
+- **Simple view (new default):** the Simulator opens with the most common policies (packaging, bag and straw bans; deposits; producer responsibility; recycled content; plastic tax; storm-drain capture; scrap export ban) and four main results (ocean plastic, CO₂, cost to households, waste-management jobs). "Full" shows every policy and result, and the choice is remembered.
+- **Plain-language summary** above the results, for example: "Your bill keeps 2 t of plastic a year out of the ocean and cuts CO₂ by 0.63 Mt a year; each household pays about $116 more a year."
+- **Cost by policy:** the household cost card lists what each policy adds or saves on its own, the overlap between policies, and the extra sorting time (not counted in dollars).
+- **Confidence in plain words:** "Well measured", "Fairly sure" and "Rough estimate" replace High, Medium and Low. Tap or click a rating to see why (works on phones).
+- **Scenario descriptions:** a one-line explanation under the scenario buttons.
+- **Fix:** the "Banned plastic is replaced by" boxes are greyed out when the ban is 0%.
+
 ## 2026.12.03 (update): reviewer comments from Charles
 - Wording: "places without garbage collection" is now "places with underdeveloped waste collection systems" (The story, Simulator, Developing world).
 - Wording: "Plastic is usually the cheapest packaging material."
