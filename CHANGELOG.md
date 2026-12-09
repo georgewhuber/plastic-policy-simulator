@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026.12.09: orders of magnitude, acknowledgments and AI disclosure
+- **New main result, "Plastic packaging recycled":** the share of plastic packaging made into new plastic, and the tonnes of new resin a year. It is shown in both the simple and full views.
+  - The new resin is split into mechanical recycling and advanced recycling (pyrolysis). For pyrolysis, only the new polymer is counted, not the fuel.
+  - When mass-balance accounting would let companies report more than is physically made, a line says so.
+  - The change also appears in the summary sentence.
 - **Cost per tonne of ocean plastic avoided** is shown only to the nearest order of magnitude, as suggested by a reviewer from industry. The tonnes avoided are rough estimates, so exact figures overstated their precision. This applies to the story chart, the Scorecard, the programs-abroad table and card, and the bill brief. For example, river interceptors cost hundreds of dollars per tonne and a 25% packaging ban tens of millions. Cost per tonne of CO₂ is rounded to two significant figures.
 - **Acknowledgments** added to "About this tool" and the README, starting with the CBE 562 students. Other people will be added as they give permission.
 - **Use of AI** statement added: the simulator was built with the help of Claude (Anthropic).
