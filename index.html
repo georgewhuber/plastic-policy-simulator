@@ -41,6 +41,40 @@ header.top{display:grid;gap:10px;margin-bottom:16px}
 header.top .lede{max-width:75ch;color:var(--muted)}
 .presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .viewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.iohead{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);font-size:.84rem;line-height:1.4}
+.iohead b{font-size:.92rem;letter-spacing:.04em}
+.iohead p{margin:3px 0 0;color:var(--muted)}
+.iohead .ionum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .95rem var(--f-mono);color:#fff}
+.iohead.in{background:var(--accent-soft);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
+.iohead.in .ionum{background:var(--accent)}
+.iohead.out{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c-virgin)}
+.iohead.out .ionum{background:var(--c-virgin)}
+.startpt b{font-size:.8rem;letter-spacing:0}
+.atagw{margin-bottom:2px}
+.startpt{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)!important;font-size:.8rem}
+.atag{display:inline-block;font:600 .62rem var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:0 4px;vertical-align:1px}
+.desk .ctl.assume,.desk .toggle.assume{border-left:3px dashed var(--line);padding-left:8px;background:color-mix(in srgb,var(--surface2) 60%,transparent)}
+.bench{grid-template-columns:minmax(0,1fr)}
+.cmp-panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c-virgin);border-radius:var(--r);padding:12px 14px}
+.cmp-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cmp-top h2{margin:0;font-size:1.05rem}
+.cmp-top .note{margin:3px 0 0}
+.cmpt{margin-top:10px;font-size:.84rem}
+.cmpt th.n,.cmpt td.n{text-align:right;white-space:nowrap}
+.cmpt thead th.n{white-space:normal;min-width:90px}
+.cmpt th{vertical-align:bottom}
+.cmpt td.n{font-family:var(--f-mono)}
+.cmpt .u{color:var(--muted);font-size:.74rem}
+.cmpt td.best{background:color-mix(in srgb,var(--good) 14%,transparent);font-weight:700}
+.cmpd{font-size:.72rem}
+.cmpswipe{display:none}
+@media (max-width:700px){.cmpswipe{display:block;margin:6px 0 0}.cmpt td:first-child{min-width:110px}}
+.cmpd.good{color:var(--good)}.cmpd.bad{color:var(--bad)}
+.cmpl{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c-virgin);color:#fff;font:700 .75rem var(--f-mono);margin-right:3px}
+.cmpb{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+.cmpt tr.laws td{font-size:.74rem;color:var(--muted);white-space:normal;min-width:150px;vertical-align:top;font-family:var(--f-body)}
+.chip.sm{padding:3px 8px;font-size:.72rem}
+.hsum.quiet{background:var(--surface);border-left-color:var(--line);color:var(--muted);font-size:.88rem}
 .chip[aria-pressed="true"][data-view]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .preset-desc{margin:6px 0 0;max-width:90ch;min-height:1.2em}
 .simple-only{display:none}
@@ -798,6 +832,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
   <div class="billbar">
     <label for="billName" class="eyebrow">Name your bill</label>
     <input id="billName" class="gsearch" placeholder="e.g. Clean Rivers and Recycling Act" maxlength="80">
+    <button class="chip" data-pin="1">📌 Pin this bill to compare</button>
     <button class="chip" id="openBrief">One-page brief</button>
     <button class="chip" id="copyCode">Copy scenario code</button>
     <input id="codeBox" class="gsearch code" placeholder="Paste a scenario code" aria-label="Scenario code">
@@ -810,7 +845,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <span class="note" id="view-note">Simple view shows the most common policies and the main results.</span>
   </div>
   <div class="presets" role="group" aria-label="Scenario presets">
-    <span class="eyebrow" style="margin-right:4px">Scenarios</span>
+    <span class="eyebrow" style="margin-right:4px">Example bills</span>
     <button class="chip" data-preset="today" aria-pressed="true">Today</button>
     <button class="chip" data-preset="legislated">California laws (SB 54, SB 1053, AB 793)</button>
     <button class="chip" data-preset="neutral">Material-neutral recycling act</button>
@@ -821,7 +856,8 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
   <p class="note preset-desc" id="preset-desc" aria-live="polite"></p>
 
 <div class="grid" style="margin-top:14px">
-<aside class="desk" aria-label="Policy levers">
+<aside class="desk" aria-label="Inputs: the laws in your bill">
+  <div class="iohead in"><span class="ionum">1</span><div><b>INPUTS · Your bill</b><p>Choose the laws. Sections 1–9 are state laws; section 10 is programs abroad and world scenarios. Controls marked <span class="atag">Assumption</span> are not laws: they are uncertain facts you can test.</p><p class="startpt" id="startpt"></p></div></div>
   <details open>
     <summary>1 · Bans, bags and straws <span class="tag">SB 270 · SB 1053 · AB 1884</span></summary>
     <div class="ctl-group">
@@ -1096,7 +1132,12 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 </aside>
 
 <main class="bench">
+  <div class="iohead out"><span class="ionum">2</span><div><b>OUTPUTS · What your bill changes</b><p>Each result is compared with today’s laws in <span class="rnm2">the state</span>. Green means better, red means worse.</p></div></div>
   <section class="hgroups" aria-label="Headline outcomes" id="headline"></section>
+  <div class="cmp-panel" id="cmp" aria-labelledby="cmp-h">
+    <div class="cmp-top"><div><h2 id="cmp-h">Compare bills</h2><p class="note" id="cmp-intro">Pin up to three bills to compare them side by side. Build a bill (or pick an example bill), then press “Pin this bill.”</p></div><button class="chip" data-pin="1">📌 Pin this bill</button></div>
+    <div id="cmp-body"></div>
+  </div>
   <div class="simple-only morebox"><p>Simple view shows the main results. The full view adds microplastics, materials, recycling rates, where ocean plastic comes from, maps, costs and jobs in detail.</p><button class="chip" data-view="full">Show all results</button></div>
   <section class="panel" aria-labelledby="more-h">
     <div><h2 id="more-h">More results</h2><p class="sub">Materials, recycling, jobs and packaging cost. Each tile is tagged <span class="ktag st">State</span> for results of state regulations or <span class="ktag gl">Global</span> for world totals and programs abroad.</p></div>
@@ -2846,7 +2887,8 @@ function hsum(S) {
   const hh = totCost(S) / POP() * HHN(), hh0 = totCost(B) / POP() * HHN(), jobs = n => n.econ.landfillJobs + STAGES.reduce((a, st) => a + n.econ.stage[st[0]], 0);
   const j = jobs(S), j0 = jobs(B), tm = S.hhTime.min - B.hhTime.min;
   const changed = Math.abs(S.physRecRate - B.physRecRate) >= 0.005 || Math.abs(oc - oc0) >= 0.5 || Math.abs(g - g0) >= 0.005 || Math.abs(hh - hh0) >= 0.5 || Math.abs(j - j0) >= 1;
-  if (!changed) return `<div class="hsum"><b>Today in ${RN()}:</b> about ${f0(B.physRecRate * 100)}% of plastic packaging is made into new plastic, about ${f0(oc0)} t of plastic a year reaches the ocean from the state (${(100 * B.caOcean / B.globalOcean).toFixed(2)}% of the ${f0(B.globalOcean)} kt entering the world's ocean), making and disposing of packaging releases ${f2(g0)} Mt of CO₂, a household pays about $${f0(hh0)} a year for packaging, and ${f0(j0)} people work in waste management. Change a policy on the left to see what a law would do.</div>`;
+  if (!changed) return `<div class="hsum quiet">No laws changed yet: the results below are today’s values. Change a law on the left, or pick an example bill.</div>`;
+  if (false) return `<div class="hsum"><b>Today in ${RN()}:</b> about ${f0(B.physRecRate * 100)}% of plastic packaging is made into new plastic, about ${f0(oc0)} t of plastic a year reaches the ocean from the state (${(100 * B.caOcean / B.globalOcean).toFixed(2)}% of the ${f0(B.globalOcean)} kt entering the world's ocean), making and disposing of packaging releases ${f2(g0)} Mt of CO₂, a household pays about $${f0(hh0)} a year for packaging, and ${f0(j0)} people work in waste management. Change a policy on the left to see what a law would do.</div>`;
   const parts = [], rr = S.physRecRate * 100, rr0 = B.physRecRate * 100;
   if (Math.abs(oc - oc0) >= 0.5) parts.push(oc < oc0 ? `keeps ${f0(oc0 - oc)} t of plastic a year out of the ocean` : `adds ${f0(oc - oc0)} t of plastic a year to the ocean`);
   if (Math.abs(g - g0) >= 0.005) parts.push(g < g0 ? `cuts CO₂ by ${f2(g0 - g)} Mt a year` : `raises CO₂ by ${f2(g - g0)} Mt a year`);
@@ -3426,12 +3468,74 @@ function staticTables() {
   $('refs').innerHTML = REFS.map(r => `<li>${r[0]}${r[1] ? ` <a href="${r[1]}" target="_blank" rel="noopener">Link</a>` : ''}</li>`).join('');
 }
 
+
+
+// ---------- compare pinned bills ----------
+const CMP = { pins: [] };
+try { const t = JSON.parse(localStorage.getItem('pps-pins') || '[]'); if (Array.isArray(t)) CMP.pins = t.filter(x => x && x.p && x.region).slice(0, 3); } catch (e) {}
+const savePins = () => { try { localStorage.setItem('pps-pins', JSON.stringify(CMP.pins)); } catch (e) {} };
+const CMP_ROWS = [
+  ['ocean', 'State plastic reaching the ocean', 't/yr', S => S.caOcean * 1000, f0, 'low'],
+  ['co2', 'State CO₂ from packaging', 'Mt/yr', S => S.ghg.total / 1000, f2, 'low'],
+  ['rec', 'Plastic packaging recycled', '%', S => S.physRecRate * 100, f0, 'high'],
+  ['hh', 'Cost to households', '$/yr', S => totCost(S) / POP() * HHN(), v => '$' + f0(v), 'low'],
+  ['jobs', 'Waste-management jobs', 'jobs', S => S.econ.landfillJobs + STAGES.reduce((a, st) => a + S.econ.stage[st[0]], 0), f0, 'high'],
+  ['waste', 'Plastic waste per person', 'kg/yr', S => S.plastic / POP(), f0, 'low'],
+  ['micro', 'Microplastics to waterways', 'kt/yr', S => S.tire.water + S.mf.water, f1, 'low'],
+  ['sort', 'Household sorting time', 'min/week', S => S.hhTime.min, f0, 'low'],
+  ['world', "Plastic entering the world's ocean", 'kt/yr', S => S.globalOcean, f0, 'low'],
+];
+function pinBill() {
+  const mine = CMP.pins.filter(x => x.region === curRegion);
+  if (mine.length >= 3) { $('cmp-intro').textContent = 'You can compare up to three bills. Remove one (✕) before pinning another.'; return; }
+  const d = diffFromBase(state), onp = document.querySelector('[data-preset][aria-pressed="true"]');
+  const used = new Set(mine.map(x => x.letter)), letter = ['A', 'B', 'C'].find(l => !used.has(l));
+  const name = ($('billName').value || '').trim().replace(/[<>&]/g, '') || (onp ? onp.textContent : Object.keys(d).length ? 'Bill ' + letter : 'Today’s laws');
+  CMP.pins.push({ letter, name: name.slice(0, 60), region: curRegion, p: d, code: scenarioCode() });
+  savePins(); renderCmp(); $('cmp').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function renderCmp() {
+  const el = $('cmp-body'); if (!el) return;
+  const mine = CMP.pins.filter(x => x.region === curRegion).sort((a, b) => a.letter.localeCompare(b.letter)), other = CMP.pins.length - mine.length;
+  $('cmp').classList.toggle('has', mine.length > 0);
+  if (!mine.length) { el.innerHTML = other ? `<p class="note">${other} pinned bill${other > 1 ? 's are' : ' is'} for another state. Switch the state to see ${other > 1 ? 'them' : 'it'}.</p>` : ''; return; }
+  $('cmp-intro').textContent = 'Each column is a pinned bill, compared with today’s laws. The best value in each row is highlighted.';
+  const runs = mine.map(x => RUN(Object.assign({}, regionBase(), x.p))), B = BASE;
+  const laws = x => { const ks = Object.keys(x.p).filter(k => LEVER[k]); if (!ks.length) return 'No changes'; const t = ks.slice(0, 4).map(k => LEVER[k](x.p[k])); return t.join('; ') + (ks.length > 4 ? `; and ${ks.length - 4} more` : ''); };
+  let h = `<p class="note cmpswipe">Swipe the table sideways to see every bill.</p><div class="tablewrap"><table class="data cmpt"><thead><tr><th>Result</th><th class="n">Today</th>${mine.map((x, i) => `<th class="n"><span class="cmpl">${x.letter}</span> ${x.name}<div class="cmpb"><button class="chip sm" data-cmp-load="${CMP.pins.indexOf(x)}">Load</button><button class="chip sm" data-cmp-del="${CMP.pins.indexOf(x)}" aria-label="Remove ${x.name}">✕</button></div></th>`).join('')}</tr></thead><tbody>`;
+  CMP_ROWS.forEach(([k, lab, unit, get, fmt, better]) => {
+    const b0 = get(B), vals = runs.map(get), changed = vals.some(v => Math.abs(v - b0) > Math.max(1e-6, Math.abs(b0) * 0.001));
+    const bestV = better === 'low' ? Math.min(...vals) : Math.max(...vals);
+    h += `<tr><td>${lab} <span class="u">(${unit})</span></td><td class="n">${fmt(b0)}</td>` + vals.map(v => {
+      const dv = v - b0, same = Math.abs(dv) <= Math.max(1e-6, Math.abs(b0) * 0.001), good = better === 'low' ? dv < 0 : dv > 0;
+      const best = changed && vals.length > 1 && v === bestV && !same;
+      return `<td class="n${best ? ' best' : ''}">${fmt(v)}${same ? '' : `<div class="cmpd ${good ? 'good' : 'bad'}">${dv > 0 ? '+' : '−'}${fmt(Math.abs(dv))}</div>`}</td>`;
+    }).join('') + '</tr>';
+  });
+  h += `<tr class="laws"><td>What is in the bill</td><td class="n">Today’s laws</td>${mine.map(x => `<td>${laws(x)}</td>`).join('')}</tr></tbody></table></div>`;
+  el.innerHTML = h;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-pin]')) { pinBill(); return; }
+  const l = e.target.closest('[data-cmp-load]'), d = e.target.closest('[data-cmp-del]');
+  if (l) { const x = CMP.pins[+l.dataset.cmpLoad]; if (x) { loadCode(x.code); $('view-sim').scrollIntoView({ behavior: 'smooth' }); } }
+  if (d) { CMP.pins.splice(+d.dataset.cmpDel, 1); savePins(); $('cmp-intro').textContent = 'Pin up to three bills to compare them side by side. Build a bill (or pick an example bill), then press “Pin this bill.”'; renderCmp(); }
+});
+
+function startPoint() {
+  const B = BASE, hh = totCost(B) / POP() * HHN(), j = B.econ.landfillJobs + STAGES.reduce((a, st) => a + B.econ.stage[st[0]], 0);
+  $('startpt').innerHTML = `<b>Starting point: today’s laws in ${RN()}.</b> ${f0(B.physRecRate * 100)}% of plastic packaging is made into new plastic; about ${f0(B.caOcean * 1000)} t of plastic a year reaches the ocean from the state (${(100 * B.caOcean / B.globalOcean).toFixed(2)}% of the world’s ${f0(B.globalOcean)} kt); packaging makes ${f2(B.ghg.total / 1000)} Mt of CO₂; a household pays about $${f0(hh)} a year for packaging; ${f0(j)} people work in waste management.`;
+  document.querySelectorAll('.rnm2').forEach(e => { e.textContent = RN(); });
+}
+// assumptions are not laws: mark them
+const ASSUME_IDS = { subFiber: 'Assumption', eprCompliance: 'Assumption', feeShift: 'Assumption', chemCap: 'Assumption', pyroEF: 'Assumption', aluSource: 'Assumption', compostAccess: 'Assumption', gLeak: 'Assumption', oceanData: 'Assumption', treaty: 'World scenario' };
+Object.entries(ASSUME_IDS).forEach(([id, tag]) => { const el = $(id); if (!el) return; let c = el; while (c.parentElement && !c.parentElement.classList.contains('ctl-group')) c = c.parentElement; c.classList.add('assume'); if (!c.querySelector('.atag')) c.insertAdjacentHTML('afterbegin', `<div class="atagw"><span class="atag">${tag}</span></div>`); });
 function render() {
-  readControls(); syncMix();
+  readControls(); syncMix(); startPoint();
   { const d = diffFromBase(state), hid = POLICY_GROUPS.filter(([, keys]) => keys.some(k => k in d) && !keys.some(k => CORE_IDS.includes(k))).map(g => g[0]), hn = $('hid-note');
     if (hn) { hn.hidden = !hid.length; hn.textContent = hid.length ? `This scenario also uses policies shown only in the full view: ${hid.join(', ')}.` : ''; } }
   const S = RUN(state);
-  headline(S); kpis(S); oceanSrc(S); insights(S); matRates(S); means(S); sankey(S); charts(S); updateMap(S); globTable(S); costPanel(S); econ(S); stageJobs(S);
+  headline(S); renderCmp(); kpis(S); oceanSrc(S); insights(S); matRates(S); means(S); sankey(S); charts(S); updateMap(S); globTable(S); costPanel(S); econ(S); stageJobs(S);
 }
 const PRESET_DESC = {
   today: 'Today: the laws now in force in the state you picked. Start here, then change one policy at a time to see what it does.',

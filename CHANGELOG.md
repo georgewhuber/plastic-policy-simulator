@@ -1,6 +1,16 @@
 # Changelog
 
 ## 2026.12.09: orders of magnitude, acknowledgments and AI disclosure
+- **Compare bills:** "Pin this bill" saves up to three bills per state. A table in the outputs compares them with today's laws, covering:
+  - ocean plastic, CO₂ and plastic recycled;
+  - cost to households and jobs;
+  - plastic waste per person, microplastics and sorting time;
+  - the world's ocean.
+
+  The table highlights the best value in each row and lists what is in each bill. Each bill has a Load button to bring it back and an ✕ to remove it. Pinned bills are remembered in the browser.
+- **Clearer structure on the Simulator tab.** The lever column is headed "1 · INPUTS · Your bill" (the laws you choose) and the results "2 · OUTPUTS · What your bill changes". Controls that are not laws (for example, share of targets achieved, fuel switching, pyrolysis capacity, the ocean-leakage share) are marked "Assumption". The UN treaty choice is marked "World scenario".
+- The "Today in [state]" summary moved into the inputs column as the starting point. The results show "Your bill: …" once a law is changed.
+- "Scenarios" renamed "Example bills".
 - **New slider in lever section 10:** the share of uncollected plastic that would otherwise reach the sea, from 1% to 20% (default 5% for high-leakage coastal cities; aid spread broadly reaches about a quarter of that). The cost of collection aid per tonne of ocean plastic changes in proportion.
 - **Dump vs landfill costs** added to the Developing world tab: an open dump costs about $0.5–3 a tonne and a sanitary landfill about $3–15 in low- and middle-income countries, compared with $10–70 a tonne for collection.
 - **Data gap 1** now covers how much uncollected and dumped plastic reaches the sea, including Jambeck et al. (2015) and the Motagua example.
