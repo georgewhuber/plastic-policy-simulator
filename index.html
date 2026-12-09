@@ -414,13 +414,19 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
         <p>Built for CBE 562, Plastic Recycling, at the University of Wisconsin–Madison (Prof. George W. Huber), November 2026. It is a screening-level model: a one-year mass balance of plastic, glass, aluminum and paper with published emission factors, jobs and cost estimates. The baseline reflects 2024–25 conditions, before SB 1053 (2026) and the SB 54 targets take effect.</p>
         <p><b>Review status:</b> not yet externally reviewed. All assumptions and sources are listed on the Simulator tab under "For experts", so anyone can check them.</p>
         <p><b>Disclosure:</b> This website was made by George W. Huber, Richard Antoine Professor of Chemical Engineering at the University of Wisconsin–Madison. No federal or private funding was provided to make this website.</p>
+        <p><b>Use of AI:</b> This simulator was built with the help of Claude, an AI assistant made by Anthropic, which wrote much of the code and text and helped find sources. George W. Huber directed the work and is responsible for its content. AI can make mistakes, so every number links to its sources through “Where does this number come from?”, and corrections are welcome.</p>
         <p><b>Feedback and data:</b> corrections, new data and comments are welcome. Use the <b>Send feedback</b> button at the top of any page; messages go to the author with the subject tag [PPS-FEEDBACK].</p>
+        <h3 id="ack-h">Acknowledgments</h3>
+        <p>We thank the following people for comments and suggestions. They do not necessarily endorse the simulator or its estimates.</p>
+        <ul class="tight" id="ack-list">
+          <li>Students in CBE 562, Plastic Recycling, University of Wisconsin–Madison, Fall 2026, who tested the simulator in class.</li>
+        </ul>
       </div>
       <div>
         <h3>What the model leaves out</h3>
         <ul class="tight">
           <li><b>Other microplastics</b>, such as paint and the breakdown of larger pieces. (Laundry microfibers and tire wear are now modeled; see lever sections 6 and 7. Bio-based and compostable plastics are in section 8; South Korea-style sorting is in section 9.)</li>
-          <li><b>Chemical additives and health effects</b> of plastics in use or in the environment.</li>
+          <li><b>Chemical additives and health effects</b> of plastics in use or in the environment. These are explained, but not calculated, on the Learn tab under “Chemicals in plastics and health.”</li>
           <li><b>Open burning</b> of uncollected waste abroad, which harms air quality and the climate.</li>
           <li><b>Growth in global plastic production</b>, expected to keep rising for decades.</li>
           <li><b>Influence beyond the state:</b> a large state's rules can change national packaging. The Scorecard has an "if every state adopted" view as a simple stand-in.</li>
@@ -1299,7 +1305,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <p class="note" id="fb-msg2"></p>
   </form>
 </dialog>
-<footer><span class="ver">Version 2026.12.08</span> · © 2026 George W. Huber. All rights reserved; reuse of the code or content requires written permission. · <a href="#" data-fb="1">Send feedback or data</a><span id="ghlinks"></span> · Plastic Policy Simulator · built for CBE 562, Plastic Recycling, University of Wisconsin–Madison (Prof. George W. Huber). A teaching and screening tool, not a regulatory analysis. Values marked "assumption" are estimates; see the ranges and the expert section.</footer>
+<footer><span class="ver">Version 2026.12.09</span> · © 2026 George W. Huber. All rights reserved; reuse of the code or content requires written permission. · <a href="#" data-fb="1">Send feedback or data</a><span id="ghlinks"></span> · Plastic Policy Simulator · built for CBE 562, Plastic Recycling, University of Wisconsin–Madison (Prof. George W. Huber). A teaching and screening tool, not a regulatory analysis. Values marked "assumption" are estimates; see the ranges and the expert section.</footer>
 </div>
 
 <script>
@@ -1727,6 +1733,13 @@ function readControls() {
 const f0 = v => Math.round(v).toLocaleString('en-US');
 const f1 = v => (Math.round(v * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const f2 = v => v.toFixed(2);
+// cost per tonne of ocean plastic: shown only to the nearest order of magnitude, because the tonnes avoided are rough estimates
+const OOM_W = ['a few dollars', 'tens of dollars', 'hundreds of dollars', 'thousands of dollars', 'tens of thousands of dollars', 'hundreds of thousands of dollars', 'millions of dollars', 'tens of millions of dollars', 'hundreds of millions of dollars', 'billions of dollars'];
+const OOM_S = ['$1s', '$10s', '$100s', '$1,000s', '$10,000s', '$100,000s', '$ millions', '$10s of millions', '$100s of millions', '$ billions'];
+const oomI = v => Math.min(9, Math.max(0, Math.floor(Math.log10(v))));
+const oomW = v => v > 0 ? OOM_W[oomI(v)] : '';
+const oomS = v => v > 0 ? OOM_S[oomI(v)] : '';
+const sig2 = v => { const r = Number(v.toPrecision(2)); return '$' + (r >= 1e6 ? (r / 1e6).toLocaleString('en-US') + 'M' : r.toLocaleString('en-US')); };
 function delta(now, base, lowerIsBetter = true, fmt = f0, unit = '') {
   const d = now - base;
   if (Math.abs(d) < Math.max(1e-9, Math.abs(base) * 0.002)) return `<span class="delta flat">no change</span>`;
@@ -1777,7 +1790,7 @@ function insights(S) {
   if (state.mfFilter > 0 || state.mfWwtp > 0) out.push(['ok', `Washer filters and plant filtration cut laundry microfibers reaching waterways from ${f0(B.mf.water * 1000)} t to ${f0(S.mf.water * 1000)} t a year, for about $${f0(S.mf.cFilter + S.mf.cWwtp)}M a year. ${state.mfWwtp > 0 ? 'Fibers removed at treatment plants stay in sewage sludge, which is mostly spread on farmland.' : 'Fibers caught by washer filters go to landfill with household trash.'}`]);
   if (state.exportBan) out.push(['ok', `Banning scrap exports removes about ${f0(B.exportOcean * 1000)} t/yr of ocean leakage that came from ${RN()} scrap dumped abroad, more than the effect of most in-state litter measures.`]);
   const prevented = S.subsidyAvoid + S.interceptAvoid;
-  if (prevented > 0) out.push(['ok', `Programs abroad keep about ${f0(prevented)} kt/yr out of the ocean, roughly ${f0(prevented * 1000 / Math.max(S.caOcean * 1000, 1))} times ${RN()}'s own leakage, at about $${f0(S.costPerTon)} per tonne prevented.`]);
+  if (prevented > 0) out.push(['ok', `Programs abroad keep about ${f0(prevented)} kt/yr out of the ocean, roughly ${f0(prevented * 1000 / Math.max(S.caOcean * 1000, 1))} times ${RN()}'s own leakage, at ${oomW(S.costPerTon)} per tonne prevented.`]);
   if (S.cleanupRemoved > 0) out.push(['', `Ocean cleanup removes ${f1(S.cleanupRemoved)} kt/yr of plastic already in the sea, about $60,000 per tonne. That is far costlier per tonne than stopping plastic in rivers.`]);
   const dJ = S.econ.convJobs - B.econ.convJobs, dNet = S.econ.total - B.econ.total;
   if (dJ < -50) out.push(['warn', `Plastic converters lose about ${f0(-dJ)} jobs and $${f1((B.econ.convRev - S.econ.convRev) / 1000)} billion a year in sales; resin makers lose another $${f1((B.econ.resinRev - S.econ.resinRev) / 1000)} billion. ` + (S.econ.subJobs - B.econ.subJobs > 50 ? `Glass, aluminum and paper makers gain ${f0(S.econ.subJobs - B.econ.subJobs)} jobs, ` : '') + `so across manufacturing, recycling and disposal the net change is ${dNet > 0 ? '+' : '−'}${f0(Math.abs(dNet))} jobs. These jobs serve the ${RN()} market but many are located in other states.`]);
@@ -1935,12 +1948,12 @@ function updateMap(S) {
 
 function globTable(S) {
   const rows = [
-    ['Waste-collection aid', `$${f0(S.globalBudget)}M`, f0(S.subsidyAvoid), S.subsidyAvoid > 0 ? '$' + f0(S.globalBudget * 1e6 / (S.subsidyAvoid * 1000)) : '—', `${f0(S.plasticCollected)} kt of plastic collected`],
-    ['River interceptors', `$${f0(state.gInterceptors * M.A.interceptorCostYr)}M`, f0(S.interceptAvoid), S.interceptAvoid > 0 ? '$' + f0(state.gInterceptors * M.A.interceptorCostYr * 1e6 / (S.interceptAvoid * 1000)) : '—', `${state.gInterceptors} rivers ≈ ${(M.riverShare(state.gInterceptors) * 100).toFixed(0)}% of river emissions`],
-    ['Ocean cleanup', `$${f0(state.gCleanup)}M`, '0 (removes ' + f1(S.cleanupRemoved) + ' kt of the existing stock)', state.gCleanup > 0 ? '$' + f0(M.A.cleanupCost * 1000) : '—', 'Removes plastic already in the sea; inflow continues'],
+    ['Waste-collection aid', `$${f0(S.globalBudget)}M`, f0(S.subsidyAvoid), S.subsidyAvoid > 0 ? oomS(S.globalBudget * 1e6 / (S.subsidyAvoid * 1000)) : '—', `${f0(S.plasticCollected)} kt of plastic collected`],
+    ['River interceptors', `$${f0(state.gInterceptors * M.A.interceptorCostYr)}M`, f0(S.interceptAvoid), S.interceptAvoid > 0 ? oomS(state.gInterceptors * M.A.interceptorCostYr * 1e6 / (S.interceptAvoid * 1000)) : '—', `${state.gInterceptors} rivers ≈ ${(M.riverShare(state.gInterceptors) * 100).toFixed(0)}% of river emissions`],
+    ['Ocean cleanup', `$${f0(state.gCleanup)}M`, '0 (removes ' + f1(S.cleanupRemoved) + ' kt of the existing stock)', state.gCleanup > 0 ? oomS(M.A.cleanupCost * 1000) : '—', 'Removes plastic already in the sea; inflow continues'],
     [RN() + ', for comparison', '—', f1(S.caOcean), '—', 'Litter + exported scrap'],
   ];
-  $('glob-table').innerHTML = `<thead><tr><th>Program</th><th>Spending per year</th><th>Kept out of ocean (kt/yr)</th><th>Cost per tonne</th><th>Notes</th></tr></thead><tbody>` +
+  $('glob-table').innerHTML = `<thead><tr><th>Program</th><th>Spending per year</th><th>Kept out of ocean (kt/yr)</th><th>Cost per tonne (order of magnitude)</th><th>Notes</th></tr></thead><tbody>` +
     rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td></tr>`).join('') + `</tbody>`;
 }
 
@@ -2537,7 +2550,7 @@ function korea() {
   $('kr-ca-rate').textContent = `This model: ${pc(B.physRecRate)} of ${RN()}'s plastic packaging physically recycled; U.S. plastic overall about 9% (EPA 2018)`;
 }
 // ---------- feedback by email (subject tag [PPS-FEEDBACK] for filtering) ----------
-const APP_VERSION = '2026.12.08', FB_TO = 'gwhuber@wisc.edu';
+const APP_VERSION = '2026.12.09', FB_TO = 'gwhuber@wisc.edu';
 const FB_TAG = { data: 'DATA', error: 'ERROR', idea: 'IDEA', comment: 'COMMENT' };
 const TAB_NAME = { story: 'The story', sim: 'Simulator', score: 'Scorecard', learn: 'Learn', korea: 'South Korea', dev: 'Developing world', treaty: 'UN treaty', gaps: 'Data gaps', brief: 'Bill brief' };
 function openFeedback(o) {
@@ -2831,7 +2844,7 @@ function headline(S) {
   {
     const spend = S.globalBudget + state.gInterceptors * M.A.interceptorCostYr;
     gl.push(['Programs abroad', `${f0(prevented)} kt`, 'per year kept out of the ocean by collection aid and river interceptors', prevented > 0.5 ? `<span class="delta good">−${f0(prevented)} kt</span>` : '<span class="delta flat">none in this scenario</span>',
-      spend > 0.5 ? `Spending $${f0(spend)}M a year${prevented > 0.5 ? ` · about $${f0(spend * 1e6 / (prevented * 1000))} per tonne` : ''}` : '',
+      spend > 0.5 ? `Spending $${f0(spend)}M a year${prevented > 0.5 ? ` · ${oomW(spend * 1e6 / (prevented * 1000))} per tonne` : ''}` : '',
       (S.cleanupRemoved > 0.05 ? `Ocean cleanup also removes ${f1(S.cleanupRemoved)} kt a year already in the sea. ` : '') + `Funded from ${RN()}; the plastic kept out is in other countries.`]);
   }
   {
@@ -3030,7 +3043,7 @@ function story() {
   const cpt = (lab, p, removed) => { const S = RUN(p), m = metrics(S, B); const t = removed ? S.cleanupRemoved * 1000 : m.ocean; return { label: lab, cost: m.cost, t, v: m.cost > 0 && t > 0.5 ? m.cost * 1e6 / t : 0 }; };
   const cl = [cpt('River interceptors', { gInterceptors: 200 }), cpt('Collection aid abroad', { gSubsidy: 500, gTarget: 'targeted' }), cpt('Ban scrap exports', { exportBan: true }),
     cpt('Ocean cleanup (removal)', { gCleanup: 100 }, true), cpt('Full trash capture', { capture: 100 }), cpt('Ban 25% of packaging', { ban: 25 }), cpt(`${RN() === 'California' ? 'SB 54 package' : 'California-style package'}`, PRESETS.legislated)]
-    .map(o => Object.assign(o, { txt: o.v > 0 ? '$' + (o.v >= 1e6 ? f1(o.v / 1e6) + 'M' : f0(o.v)) : (o.cost <= 0 && o.t > 0.5 ? 'saves money' : 'no effect'), color: o.v > 0 && o.v < 2000 ? 'var(--good)' : o.v > 1e5 ? 'var(--bad)' : 'var(--warn)' }));
+    .map(o => Object.assign(o, { txt: o.v > 0 ? oomS(o.v) : (o.cost <= 0 && o.t > 0.5 ? 'saves money' : 'no effect'), color: o.v > 0 && o.v < 2000 ? 'var(--good)' : o.v > 1e5 ? 'var(--bad)' : 'var(--warn)' }));
   const steps = [
     { h: 'Plastic is useful. Plastic pollution is the problem.',
       p: `Plastic is light and keeps food and medicine safe. Replacing 1 kg of plastic packaging takes about ${A.sub.fiber} kg of paper, ${A.sub.glass} kg of glass or ${A.sub.alu} kg of aluminum, and making those from new material usually emits more. The harm comes when plastic escapes into rivers and the sea, where it lasts for decades and breaks into microplastics.`,
@@ -3059,11 +3072,10 @@ function story() {
       v: hbars([{ label: 'Packaging recycled, today', v: B.physRecRate * 100, txt: (B.physRecRate * 100).toFixed(0) + '%', color: 'var(--c-recyc)' }, { label: 'With the package', v: leg.physRecRate * 100, txt: (leg.physRecRate * 100).toFixed(0) + '%', color: 'var(--good)' }], { aria: 'Recycling rate today and with the package', l: 160 }),
       btn: ['Try the package', () => tryScenario(PRESETS.legislated, 'legislated')] },
     { h: 'For ocean plastic, money goes much further at the source.',
-      p: (() => { const g = n => cl.find(o => o.label.startsWith(n)), $t = o => o && o.v > 0 ? '$' + (o.v >= 1e6 ? f1(o.v / 1e6) + ' million' : f0(o.v)) : 'n/a';
+      p: (() => { const g = n => cl.find(o => o.label.startsWith(n)), w = o => o && o.v > 0 ? oomW(o.v) : 'n/a';
         const ins = cl.filter(o => !['River', 'Collection', 'Ocean'].some(n => o.label.startsWith(n)) && o.v > 0).map(o => o.v);
-        const bn = g('Ban 25%'), cm = o => o.cost >= 1000 ? '$' + f1(o.cost / 1000) + ' billion' : '$' + f0(o.cost) + ' million';
-        return `Divide what a policy costs each year by the tonnes of plastic it keeps out of the ocean. River interceptors cost about ${$t(g('River'))} per tonne and collection aid in high-leakage cities about ${$t(g('Collection'))}. Laws at home cost ${$t({ v: Math.min(...ins) })} to ${$t({ v: Math.max(...ins) })} per tonne${bn && bn.v > 0 ? `: banning 25% of packaging costs about ${cm(bn)} a year, mostly for the paper, glass and aluminum that replace the plastic, and keeps about ${f0(bn.t)} t a year out of the ocean, or ${$t(bn)} per tonne` : ''}. The high numbers are real, not a typo. Most of a state's ocean plastic comes from exported scrap and litter, so a packaging ban buys mainly other things, such as less plastic used. Ocean plastic is not the only test for a law at home.`; })(),
-      v: hbars(cl.sort((a, b) => (a.v || 1e12) - (b.v || 1e12)), { aria: 'Cost per tonne of ocean plastic avoided', log: true, l: 160 }), cap: 'Dollars per tonne of ocean plastic avoided = yearly cost ÷ tonnes a year kept out of the ocean (log scale; M = million). Ocean cleanup is per tonne removed from the sea. The full cost of each policy is counted, although most policies at home also do other things.',
+        return `Divide what a policy costs each year by the tonnes of plastic it keeps out of the ocean. River interceptors cost ${w(g('River'))} per tonne and collection aid in high-leakage cities ${w(g('Collection'))}. Laws at home cost ${oomW(Math.min(...ins))} to ${oomW(Math.max(...ins))} per tonne. Most of a state's ocean plastic comes from exported scrap and litter, so a law at home such as a packaging ban buys mainly other things, such as less plastic used. Ocean plastic is not the only test for it.`; })(),
+      v: hbars(cl.sort((a, b) => (a.v || 1e12) - (b.v || 1e12)), { aria: 'Cost per tonne of ocean plastic avoided', log: true, l: 160 }), cap: 'Cost per tonne of ocean plastic avoided = yearly cost ÷ tonnes a year kept out of the ocean, shown only to the nearest order of magnitude because the tonnes avoided are rough estimates (log scale). Ocean cleanup is per tonne removed from the sea. The full cost of each policy is counted, although most policies at home also do other things.',
       btn: ['Open the scorecard', () => showTab('score')] },
     { h: 'Now build your own bill.', p: 'Pick a state, move the levers, name your bill and get a one-page brief you can copy into an email or document. Every number has a range and a source.',
       v: '', btn: ['Open the simulator', () => showTab('sim')] },
@@ -3110,17 +3122,17 @@ function scorecard() {
   let list = rows;
   if (scoreSort !== 'none') list = rows.slice().sort((a, b) => keyf[scoreSort](a) - keyf[scoreSort](b));
   const cls = (v, lowerBetter) => Math.abs(v) < 0.5 ? '' : ((lowerBetter ? v < 0 : v > 0) ? 'pos' : 'neg');
-  rows.forEach(r => { if (r.cpo == null && r.p.gCleanup > 0) { const S = RUN(r.p); r.cleanT = S.cleanupRemoved * 1000; r.cpoTxt = '$' + f0(r.cost * 1e6 / Math.max(1, r.cleanT)) + ' per t removed'; } });
-  const money = v => v == null ? '—' : v === 'adds' ? '<span class="neg">adds CO₂</span>' : v < 0 ? '<span class="pos">saves money</span>' : '$' + (v >= 1e6 ? f1(v / 1e6) + 'M' : f0(v));
+  rows.forEach(r => { if (r.cpo == null && r.p.gCleanup > 0) { const S = RUN(r.p); r.cleanT = S.cleanupRemoved * 1000; r.cpoTxt = oomS(r.cost * 1e6 / Math.max(1, r.cleanT)) + ' per t removed'; } });
+  const money = (v, oom) => v == null ? '—' : v === 'adds' ? '<span class="neg">adds CO₂</span>' : v < 0 ? '<span class="pos">saves money</span>' : oom ? oomS(v) : sig2(v);
   const cell = (v, u, lowerBetter, f = f0, sc = 1) => `<td class="n ${cls(v, lowerBetter)}">${sgnR(v * sc, f)}<span class="rg">${Math.abs(u.hi - u.lo) * sc >= 1 ? sgnR(u.lo * sc, f) + ' to ' + sgnR(u.hi * sc, f) : ''}</span></td>`;
   let grp = '';
   const body = list.map(r => {
     let h = '';
     if (scoreSort === 'none' && r.grp !== grp) { grp = r.grp; h = `<tr class="grp"><td colspan="9">${grp}</td></tr>`; }
     const c = r.u, certain = ['ocean', 'ghg', 'hh'].filter(k => Math.abs(c[k].c) > 0.5 && c[k].agree < 0.9);
-    return h + `<tr><td>${r.name}</td>${cell(r.ocean, c.ocean, false, f0, mult)}${cell(r.ghg, c.ghg, true, f0, mult)}${cell(r.hh, c.hh, true, v => '$' + f0(v))}${cell(r.jobs, c.jobs, false, f0, mult)}<td class="n">${r.cpoTxt || money(r.cpo)}</td><td class="n">${money(r.cpc)}</td><td>${certain.length ? `<span class="conf q">${certain.map(k => ({ ocean: 'ocean', ghg: 'climate', hh: 'cost' })[k]).join(', ')} uncertain</span>` : '<span class="conf ok">direction clear</span>'}</td><td>${r.i != null ? `<button class="chip sm" data-try="${r.i}">Try</button>` : r.grp === 'Packages' ? `<button class="chip sm" data-pk="${PACKAGES.find(p => p[1] === r.name)[0]}">Try</button>` : ''}</td></tr>`;
+    return h + `<tr><td>${r.name}</td>${cell(r.ocean, c.ocean, false, f0, mult)}${cell(r.ghg, c.ghg, true, f0, mult)}${cell(r.hh, c.hh, true, v => '$' + f0(v))}${cell(r.jobs, c.jobs, false, f0, mult)}<td class="n">${r.cpoTxt || money(r.cpo, true)}</td><td class="n">${money(r.cpc)}</td><td>${certain.length ? `<span class="conf q">${certain.map(k => ({ ocean: 'ocean', ghg: 'climate', hh: 'cost' })[k]).join(', ')} uncertain</span>` : '<span class="conf ok">direction clear</span>'}</td><td>${r.i != null ? `<button class="chip sm" data-try="${r.i}">Try</button>` : r.grp === 'Packages' ? `<button class="chip sm" data-pk="${PACKAGES.find(p => p[1] === r.name)[0]}">Try</button>` : ''}</td></tr>`;
   }).join('');
-  $('score-table').innerHTML = `<thead><tr><th>Policy</th><th>Ocean plastic avoided (t/yr)</th><th>Climate (kt CO₂e/yr)</th><th>Cost per household ($/yr)</th><th>Net jobs</th><th>$ per tonne ocean plastic avoided</th><th>$ per tonne CO₂e avoided</th><th>Confidence</th><th></th></tr></thead><tbody>${body}</tbody>`;
+  $('score-table').innerHTML = `<thead><tr><th>Policy</th><th>Ocean plastic avoided (t/yr)</th><th>Climate (kt CO₂e/yr)</th><th>Cost per household ($/yr)</th><th>Net jobs</th><th>$ per tonne ocean plastic avoided (order of magnitude)</th><th>$ per tonne CO₂e avoided</th><th>Confidence</th><th></th></tr></thead><tbody>${body}</tbody>`;
   recTable();
   $('score-scope').textContent = scoreAll ? `Totals show what would happen if every state adopted the policy (${RN()} scaled by population to ${M.A.usPop} million people). Per-household and per-tonne columns do not change.` : `Totals are for ${RN()} alone.`;
 }
@@ -3131,8 +3143,8 @@ function brief() {
   const name = $('billName').value.trim() || 'Untitled bill';
   const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const row = (lab, val, rg, cf) => `<tr><td>${lab}</td><td class="n">${val}</td><td class="n rgc">${rg}</td><td>${lvl(lab)} ${cf || ''}</td></tr>`;
-  const cpo = u.ocean.c > 0.5 ? (u.cost.c > 0 ? '$' + f0(u.cost.c * 1e6 / u.ocean.c) + ' per tonne' : 'saves money') : 'no ocean benefit';
-  const cpc = u.ghg.c < -0.5 ? (u.cost.c > 0 ? '$' + f0(u.cost.c * 1e6 / (-u.ghg.c * 1000)) + ' per tonne' : 'saves money') : (u.ghg.c > 0.5 ? 'adds CO₂' : 'no climate change');
+  const cpo = u.ocean.c > 0.5 ? (u.cost.c > 0 ? oomW(u.cost.c * 1e6 / u.ocean.c) + ' per tonne' : 'saves money') : 'no ocean benefit';
+  const cpc = u.ghg.c < -0.5 ? (u.cost.c > 0 ? 'about ' + sig2(u.cost.c * 1e6 / (-u.ghg.c * 1000)) + ' per tonne' : 'saves money') : (u.ghg.c > 0.5 ? 'adds CO₂' : 'no climate change');
   const ins = [...document.querySelectorAll('#insights li')].map(li => li.textContent).slice(0, 4);
   $('brief-body').innerHTML = `
     <div class="bhead"><div class="eyebrow">Plastic Policy Simulator · one-page brief</div><h2>${name}</h2><p class="note">${RN()} · ${today} · changes are per year compared with the state today</p></div>

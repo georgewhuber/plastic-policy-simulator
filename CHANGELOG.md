@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.09: orders of magnitude, acknowledgments and AI disclosure
+- **Cost per tonne of ocean plastic avoided** is shown only to the nearest order of magnitude, as suggested by a reviewer from industry. The tonnes avoided are rough estimates, so exact figures overstated their precision. This applies to the story chart, the Scorecard, the programs-abroad table and card, and the bill brief. For example, river interceptors cost hundreds of dollars per tonne and a 25% packaging ban tens of millions. Cost per tonne of CO₂ is rounded to two significant figures.
+- **Acknowledgments** added to "About this tool" and the README, starting with the CBE 562 students. Other people will be added as they give permission.
+- **Use of AI** statement added: the simulator was built with the help of Claude (Anthropic).
+
 ## 2026.12.08 (update): sources and health
 - **"Where does this number come from?"** on every result card and tile: how the number is calculated, the inputs and values used, and clickable sources. No AI is involved.
 - New **Chemicals in plastics and health** section on the Learn tab:
