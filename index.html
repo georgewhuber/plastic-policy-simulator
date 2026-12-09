@@ -43,6 +43,13 @@ header.top .lede{max-width:75ch;color:var(--muted)}
 .viewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .iohead{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);font-size:.84rem;line-height:1.4}
 .iohead b{font-size:.92rem;letter-spacing:.04em}
+.iohead .iot{margin:0;font-size:1.3rem;line-height:1.2}
+.iohead .ios{margin:4px 0 0;font-size:.95rem;color:var(--ink)}
+.iohead .ionum{width:34px!important;height:34px!important;font-size:1.1rem!important}
+.iomore{margin-top:6px;font-size:.82rem}
+.iomore summary{cursor:pointer;color:var(--accent);font-weight:600}
+.iomore p{color:var(--muted)}
+.good-t{color:var(--good);font-weight:700}.bad-t{color:var(--bad);font-weight:700}
 .iohead p{margin:3px 0 0;color:var(--muted)}
 .iohead .ionum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .95rem var(--f-mono);color:#fff}
 .iohead.in{background:var(--accent-soft);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
@@ -74,6 +81,15 @@ header.top .lede{max-width:75ch;color:var(--muted)}
 .cmpb{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
 .cmpt tr.laws td{font-size:.74rem;color:var(--muted);white-space:normal;min-width:150px;vertical-align:top;font-family:var(--f-body)}
 .chip.sm{padding:3px 8px;font-size:.72rem}
+.livebar{position:sticky;bottom:0;z-index:20;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 16px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c-virgin);border-radius:var(--r) var(--r) 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.12)}
+.livebar .lbt{font-weight:700;font-size:.9rem;margin-right:4px}
+.livebar .lbi{display:flex;flex-direction:column;min-width:96px}
+.livebar .lbl2{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.livebar .lbv{font:700 1.15rem var(--f-mono)}
+.livebar .lbd{font:600 .78rem var(--f-mono)}
+.livebar .lbd.good{color:var(--good)}.livebar .lbd.bad{color:var(--bad)}.livebar .lbd.flat{color:var(--muted)}
+.livebar .chip{margin-left:auto}
+@media (max-width:700px){.livebar{gap:2px 10px;padding:6px 10px}.livebar .lbl2{font-size:.62rem}.livebar .lbi{min-width:70px}.livebar .lbv{font-size:.95rem}.livebar .lbt{width:100%}.livebar .chip{display:none}}
 .hsum.quiet{background:var(--surface);border-left-color:var(--line);color:var(--muted);font-size:.88rem}
 .chip[aria-pressed="true"][data-view]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .preset-desc{margin:6px 0 0;max-width:90ch;min-height:1.2em}
@@ -857,7 +873,8 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 
 <div class="grid" style="margin-top:14px">
 <aside class="desk" aria-label="Inputs: the laws in your bill">
-  <div class="iohead in"><span class="ionum">1</span><div><b>INPUTS · Your bill</b><p>Choose the laws. Sections 1–9 are state laws; section 10 is programs abroad and world scenarios. Controls marked <span class="atag">Assumption</span> are not laws: they are uncertain facts you can test.</p><p class="startpt" id="startpt"></p></div></div>
+  <div class="iohead in"><span class="ionum">1</span><div><h2 class="iot">Step 1 — Choose your laws</h2><p class="ios">Move a slider or pick an example bill above.</p>
+    <details class="iomore"><summary>How this works</summary><p>Sections 1–9 are state laws; section 10 is programs abroad and world scenarios. Controls marked <span class="atag">Assumption</span> are not laws: they are uncertain facts you can test.</p><p class="startpt" id="startpt"></p></details></div></div>
   <details open>
     <summary>1 · Bans, bags and straws <span class="tag">SB 270 · SB 1053 · AB 1884</span></summary>
     <div class="ctl-group">
@@ -1132,7 +1149,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
 </aside>
 
 <main class="bench">
-  <div class="iohead out"><span class="ionum">2</span><div><b>OUTPUTS · What your bill changes</b><p>Each result is compared with today’s laws in <span class="rnm2">the state</span>. Green means better, red means worse.</p></div></div>
+  <div class="iohead out"><span class="ionum">2</span><div><h2 class="iot">Step 2 — See what changes</h2><p class="ios">Compared with today’s laws in <span class="rnm2">the state</span>. <span class="good-t">Green</span> is better, <span class="bad-t">red</span> is worse.</p></div></div>
   <section class="hgroups" aria-label="Headline outcomes" id="headline"></section>
   <div class="cmp-panel" id="cmp" aria-labelledby="cmp-h">
     <div class="cmp-top"><div><h2 id="cmp-h">Compare bills</h2><p class="note" id="cmp-intro">Pin up to three bills to compare them side by side. Build a bill (or pick an example bill), then press “Pin this bill.”</p></div><button class="chip" data-pin="1">📌 Pin this bill</button></div>
@@ -1265,6 +1282,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
   </details>
 </main>
 </div>
+<div class="livebar" id="livebar" role="status" aria-live="polite" aria-label="Live results"></div>
 </div>
 
 <div id="view-learn" role="tabpanel" hidden>
@@ -3522,6 +3540,19 @@ document.addEventListener('click', e => {
   if (d) { CMP.pins.splice(+d.dataset.cmpDel, 1); savePins(); $('cmp-intro').textContent = 'Pin up to three bills to compare them side by side. Build a bill (or pick an example bill), then press “Pin this bill.”'; renderCmp(); }
 });
 
+function liveBar(S) {
+  const el = $('livebar'); if (!el) return;
+  const rows = CMP_ROWS.filter(r => ['ocean', 'co2', 'rec', 'hh', 'jobs'].includes(r[0]));
+  const short = { ocean: 'Ocean plastic', co2: 'CO₂', rec: 'Recycled', hh: 'Household cost', jobs: 'Jobs' };
+  const unit = { ocean: ' t', co2: ' Mt', rec: '%', hh: '/yr', jobs: '' };
+  const name = ($('billName').value || '').trim().replace(/[<>&]/g, '');
+  const onp = document.querySelector('[data-preset][aria-pressed="true"]'), lab = name || (onp && onp.dataset.preset !== 'today' ? onp.textContent : Object.keys(diffFromBase(state)).length ? 'Your bill' : 'Today’s laws');
+  el.innerHTML = `<span class="lbt">${lab} · ${RN()}</span>` + rows.map(([k, , , get, fmt, better]) => {
+    const v = get(S), b = get(BASE), d = v - b, same = Math.abs(d) <= Math.max(1e-6, Math.abs(b) * 0.001), good = better === 'low' ? d < 0 : d > 0;
+    return `<div class="lbi"><span class="lbl2">${short[k]}</span><span class="lbv">${fmt(v)}${unit[k]}</span><span class="lbd ${same ? 'flat' : good ? 'good' : 'bad'}">${same ? 'no change' : (d > 0 ? '+' : '−') + fmt(Math.abs(d))}</span></div>`;
+  }).join('') + `<button class="chip" data-pin="1">📌 Pin</button>`;
+}
+
 function startPoint() {
   const B = BASE, hh = totCost(B) / POP() * HHN(), j = B.econ.landfillJobs + STAGES.reduce((a, st) => a + B.econ.stage[st[0]], 0);
   $('startpt').innerHTML = `<b>Starting point: today’s laws in ${RN()}.</b> ${f0(B.physRecRate * 100)}% of plastic packaging is made into new plastic; about ${f0(B.caOcean * 1000)} t of plastic a year reaches the ocean from the state (${(100 * B.caOcean / B.globalOcean).toFixed(2)}% of the world’s ${f0(B.globalOcean)} kt); packaging makes ${f2(B.ghg.total / 1000)} Mt of CO₂; a household pays about $${f0(hh)} a year for packaging; ${f0(j)} people work in waste management.`;
@@ -3535,7 +3566,7 @@ function render() {
   { const d = diffFromBase(state), hid = POLICY_GROUPS.filter(([, keys]) => keys.some(k => k in d) && !keys.some(k => CORE_IDS.includes(k))).map(g => g[0]), hn = $('hid-note');
     if (hn) { hn.hidden = !hid.length; hn.textContent = hid.length ? `This scenario also uses policies shown only in the full view: ${hid.join(', ')}.` : ''; } }
   const S = RUN(state);
-  headline(S); renderCmp(); kpis(S); oceanSrc(S); insights(S); matRates(S); means(S); sankey(S); charts(S); updateMap(S); globTable(S); costPanel(S); econ(S); stageJobs(S);
+  headline(S); liveBar(S); renderCmp(); kpis(S); oceanSrc(S); insights(S); matRates(S); means(S); sankey(S); charts(S); updateMap(S); globTable(S); costPanel(S); econ(S); stageJobs(S);
 }
 const PRESET_DESC = {
   today: 'Today: the laws now in force in the state you picked. Start here, then change one policy at a time to see what it does.',

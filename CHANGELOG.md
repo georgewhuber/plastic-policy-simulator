@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026.12.09: orders of magnitude, acknowledgments and AI disclosure
+- **Clearer steps:**
+  - The input and output headers are now larger and shorter: "Step 1 — Choose your laws" and "Step 2 — See what changes."
+  - The details (assumption tags and the starting point) are behind a "How this works" link.
+- **Live results bar:** a bar fixed at the bottom of the screen shows ocean plastic, CO₂, recycled, household cost and jobs, with the change from today, while you move the sliders. It includes a Pin button.
 - **Compare bills:** "Pin this bill" saves up to three bills per state. A table in the outputs compares them with today's laws, covering:
   - ocean plastic, CO₂ and plastic recycled;
   - cost to households and jobs;
