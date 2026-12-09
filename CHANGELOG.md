@@ -5,6 +5,11 @@
   - The new resin is split into mechanical recycling and advanced recycling (pyrolysis). For pyrolysis, only the new polymer is counted, not the fuel.
   - When mass-balance accounting would let companies report more than is physically made, a line says so.
   - The change also appears in the summary sentence.
+- **Recycled-content mandates explained:** with a mandate set, the recycling card shows the required recycled content and how much is imported. It explains that the recycled plastic does not have to come from the state, so a mandate alone does not raise the state's own recycling.
+- **New story step, "Recycling is a hard business. More of it takes good laws.":**
+  - California's PET reclaimers are struggling, with closures in 2025 and the state's $250-a-ton payments in 2026.
+  - A chart compares today, a 50% mandate alone, and collection laws plus a content rule.
+- References 126–127 (Waste Dive 2025; Resource Recycling 2026). They are added to the recycling card's sources and the data gap on buyers for recycled material.
 - **Cost per tonne of ocean plastic avoided** is shown only to the nearest order of magnitude, as suggested by a reviewer from industry. The tonnes avoided are rough estimates, so exact figures overstated their precision. This applies to the story chart, the Scorecard, the programs-abroad table and card, and the bill brief. For example, river interceptors cost hundreds of dollars per tonne and a 25% packaging ban tens of millions. Cost per tonne of CO₂ is rounded to two significant figures.
 - **Acknowledgments** added to "About this tool" and the README, starting with the CBE 562 students. Other people will be added as they give permission.
 - **Use of AI** statement added: the simulator was built with the help of Claude (Anthropic).
