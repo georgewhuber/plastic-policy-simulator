@@ -1,6 +1,12 @@
 # Changelog
 
 ## 2026.12.09: orders of magnitude, acknowledgments and AI disclosure
+- **New slider in lever section 10:** the share of uncollected plastic that would otherwise reach the sea, from 1% to 20% (default 5% for high-leakage coastal cities; aid spread broadly reaches about a quarter of that). The cost of collection aid per tonne of ocean plastic changes in proportion.
+- **Dump vs landfill costs** added to the Developing world tab: an open dump costs about $0.5–3 a tonne and a sanitary landfill about $3–15 in low- and middle-income countries, compared with $10–70 a tonne for collection.
+- **Data gap 1** now covers how much uncollected and dumped plastic reaches the sea, including Jambeck et al. (2015) and the Motagua example.
+- References 133–134.
+- **New Developing world section, "Could we just pay people to pick up plastic?":** costs per tonne collected (collection aid, plastic credits, Indonesia's program paying fishers) versus per tonne kept out of the ocean, why collection can still be the better buy, and cautions about plastic credits. References 128–132.
+- Acknowledgments: added Peter Ettridge, Senior Fellow – Core R&D, Amcor Flexibles.
 - **New main result, "Plastic packaging recycled":** the share of plastic packaging made into new plastic, and the tonnes of new resin a year. It is shown in both the simple and full views.
   - The new resin is split into mechanical recycling and advanced recycling (pyrolysis). For pyrolysis, only the new polymer is counted, not the fuel.
   - When mass-balance accounting would let companies report more than is physically made, a line says so.
