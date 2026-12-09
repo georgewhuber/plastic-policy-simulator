@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.08 (update): sources and health
+- **"Where does this number come from?"** on every result card and tile: how the number is calculated, the inputs and values used, and clickable sources. No AI is involved.
+- New **Chemicals in plastics and health** section on the Learn tab:
+  - more than 16,000 chemicals in plastics, about 4,200 of concern (PlastChem 2024);
+  - about $249 billion of U.S. disease costs in 2018 from four chemical groups (Trasande et al. 2024);
+  - why the simulator does not put a number on health effects.
+- **Household sorting time** for Korea-style rules is now matched to Statistics Korea's 2019 Time Use Survey. That survey covers "separating and throwing out garbage" and points to about 20–30 minutes a week per household. The Korea-style total is now 28 minutes a week (16 today + 12), down from 44.
+- **New data gap:** which chemicals are in packaging, and how much reaches people. The data gap on sorting time now includes the Korean survey.
+- 3 vocabulary terms and references 120–125.
+
+## 2026.12.08: clearer cost per tonne of ocean plastic
+- The story step "For ocean plastic, money goes much further at the source" now shows the arithmetic behind the cost per tonne. For example, banning 25% of packaging costs about $484 million a year and keeps about 24 t a year out of California's ocean plastic, or about $20 million per tonne. It also explains why the number is so high. Thanks to a reader from industry for the report.
+- The chart caption defines the measure (yearly cost ÷ tonnes kept out of the ocean; M = million).
+
 ## 2026.12.05: simple view and class feedback
 Changes based on the CBE 562 in-class activity (December 3, 2026).
 - **Simple view (new default):** the Simulator opens with the most common policies (packaging, bag and straw bans; deposits; producer responsibility; recycled content; plastic tax; storm-drain capture; scrap export ban) and the main results: the state's ocean plastic, CO₂, cost to households and waste-management jobs, next to plastic entering the world's ocean for scale. "Full" shows every policy and result, and the choice is remembered.

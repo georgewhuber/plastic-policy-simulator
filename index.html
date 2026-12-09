@@ -64,6 +64,20 @@ button.lvl::after{content:" ⓘ";font-weight:400}
 .cbk li b{font-family:var(--f-mono);white-space:nowrap}
 .cbk li.tot{border-bottom:0;font-weight:700}
 .cbk li.time{color:var(--muted);border-bottom:0}
+.srcw{margin-top:4px}
+.srcbtn{background:none;border:0;padding:0;color:var(--accent);font:600 .78rem var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.srcbtn[aria-expanded="true"]{color:var(--ink)}
+.srcbox{margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);font-size:.78rem;line-height:1.4}
+.srcbox p{margin:0 0 6px}
+.srcbox .srctab{font-size:.74rem}
+.srcbox .srctab td{vertical-align:top}
+.srcrefs{margin:0 0 6px;padding-left:0;list-style:none}
+.srcin{margin:0 0 6px;padding-left:16px}
+.srcin li{margin-bottom:4px}
+.srcbasis{color:var(--muted)}
+.srcrefs li{margin-bottom:3px}
+.chem-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
+.chem-kpis .v{font:700 1.5rem var(--f-mono)}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 .82rem var(--f-body);cursor:pointer}
 .chip:hover{border-color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -463,14 +477,14 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
   <section class="panel" aria-labelledby="krs-h">
     <div><h2 id="krs-h">What South Korea-style rules would do in <span class="rn">California</span></h2><p class="sub">Model results for South Korea’s household rules alone (pay-as-you-throw, enforced sorting, clear-PET bags), and for a full South Korea-style package that adds an EPR recycling target (50%, assumed 60% met), a plastic bag ban and a small recycled-content rule. Lever section 9 on the Simulator tab holds the household rules.</p></div>
     <div class="tablewrap"><table class="data" id="kr-sim"></table></div>
-    <p class="note">For comparison, South Korea itself turns only about 26% of its waste plastic into new material (2024). The money cost does not include the value of household time. All extra minutes and capture rates are assumptions (Low confidence); see the Assumptions table.</p>
+    <p class="note">For comparison, South Korea itself turns only about 26% of its waste plastic into new material (2024). The money cost does not include the value of household time. Capture rates are assumptions (Low confidence). Household time is matched to Korea’s national time-use survey; see the Assumptions table.</p>
     <p><button class="chip" data-try-korea="hh">Try the household rules in the simulator</button> <button class="chip" data-try-korea="full">Try the full South Korea-style system</button></p>
   </section>
 
   <section class="panel" aria-labelledby="krb-h">
     <div><h2 id="krb-h">The catch: households do the work</h2><p class="sub">South Korea gets cleaner, better-sorted material because residents sort, rinse and carry it. That work is a real cost, even though no budget shows it.</p></div>
     <ul class="klist">
-      <li><b>Time.</b> A Seattle survey found households spend about 16 minutes a week on recycling. Korea-style sorting into 10 or more bins, with rinsing and label removal, could take <span id="kr-min"></span> minutes a week in this model: about <span id="kr-hrs"></span> hours a year per household, worth about <span id="kr-val"></span> at $6 an hour.</li>
+      <li><b>Time.</b> A Seattle survey found households spend about 16 minutes a week on recycling. Korea-style sorting into 10 or more bins, with rinsing and label removal, could take <span id="kr-min"></span> minutes a week in this model, in line with Korea’s national time-use survey, which suggests about 20–30 minutes a week per household for sorting and taking out all waste <span class="rn">[124]</span>: about <span id="kr-hrs"></span> hours a year per household, worth about <span id="kr-val"></span> at $6 an hour.</li>
       <li><b>Money and fairness.</b> Prepaid bags cost more for large families; fines fall on households, and apartment fines are shared by all residents.</li>
       <li><b>Privacy.</b> CCTV at sorting sheds and inspections of bags work in Korea but face legal and political limits in the United States.</li>
     </ul>
@@ -986,11 +1000,11 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
       <div class="ctl">
         <label for="sortEnf">Mandatory sorting with inspections and fines <output id="sortEnf-o"></output></label>
         <input type="range" id="sortEnf" min="0" max="100" step="5">
-        <p class="help">Households must rinse, remove labels and sort into separate bins; inspectors, CCTV and fines (up to ₩1,000,000, about $750, in Korea) enforce it. Assumed at 100%: 22% of uncollected rigid plastic captured, reclaimer yield up from 85% to 90%, $15 per household per year for enforcement, and about 20 extra minutes of household work a week.</p>
+        <p class="help">Households must rinse, remove labels and sort into separate bins; inspectors, CCTV and fines (up to ₩1,000,000, about $750, in Korea) enforce it. Assumed at 100%: 22% of uncollected rigid plastic captured, reclaimer yield up from 85% to 90%, $15 per household per year for enforcement, and about 8 extra minutes of household work a week.</p>
       </div>
       <div class="ctl">
         <label class="toggle"><input type="checkbox" id="petSep"> Clear PET bottles collected in their own bags</label>
-        <p class="help">Korea has required this since 2020 (apartments) and 2021 (all homes): clear bottles, labels off, in a separate bag, for bottle-to-bottle recycling. Assumed to catch 30% of bottles not returned for deposit (45% with enforcement) and add about 5 minutes a week.</p>
+        <p class="help">Korea has required this since 2020 (apartments) and 2021 (all homes): clear bottles, labels off, in a separate bag, for bottle-to-bottle recycling. Assumed to catch 30% of bottles not returned for deposit (45% with enforcement) and add about 2 minutes a week.</p>
       </div>
     </div>
   </details>
@@ -1230,6 +1244,29 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     </div>
     <p><button class="chip sm" data-try-bio="1" style="white-space:normal;text-align:left">Try a bio-based and compostable package in the simulator</button></p>
   </section>
+  <section class="panel" aria-labelledby="l7-h">
+    <div><h2 id="l7-h">Chemicals in plastics and health</h2><p class="sub">Plastic is more than its polymer. Products also contain additives, such as plasticizers, flame retardants, stabilizers and colorants, plus leftover chemicals from manufacturing. Some can leach into food, water, air and dust, and into people.</p></div>
+    <div class="chem-kpis">
+      <div class="kpi"><div class="eyebrow">Chemicals found in plastics</div><div class="v">16,000+</div><div class="u">PlastChem database (2024) <span class="rn">[120]</span></div></div>
+      <div class="kpi"><div class="eyebrow">Of concern for health or the environment</div><div class="v">≈4,200</div><div class="u">about 26%; only about 6% of plastic chemicals are regulated worldwide <span class="rn">[120]</span></div></div>
+      <div class="kpi"><div class="eyebrow">U.S. disease costs from 4 chemical groups</div><div class="v">$249 billion</div><div class="u">in 2018 (range $226–289 billion), about 1.2% of GDP <span class="rn">[121, 122]</span></div></div>
+    </div>
+    <div class="tablewrap"><table class="data kcmp"><thead><tr><th>Chemical group</th><th>Why it is in plastic</th><th>Main health concerns</th><th>U.S. cost in 2018</th></tr></thead><tbody>
+      <tr><td>PBDE flame retardants</td><td>Make electronics, furniture foam and car parts harder to ignite</td><td>Brain development (lower IQ), hormone disruption</td><td>Most of the $249 billion</td></tr>
+      <tr><td>Phthalates</td><td>Make PVC soft and flexible (film, tubing, flooring)</td><td>Hormone disruption, male reproductive effects, preterm birth</td><td>$66.7 billion</td></tr>
+      <tr><td>PFAS</td><td>Grease and water resistance (coatings, some food packaging, fluoropolymers)</td><td>Some cancers, weaker immune response, higher cholesterol</td><td>$22.4 billion</td></tr>
+      <tr><td>Bisphenols (BPA and others)</td><td>Building block of polycarbonate and epoxy can linings</td><td>Hormone disruption, obesity, heart and metabolic disease</td><td>Included in the total</td></tr>
+    </tbody></table></div>
+    <p class="note">Costs from Trasande et al. (2024), who counted only the four groups with enough data to estimate disease and cost <span class="rn">[121]</span>. A 2025 review links childhood exposure to phthalates, bisphenols and PFAS with chronic disease later in life <span class="rn">[123]</span>.</p>
+    <h3>Why the simulator does not put a number on it</h3>
+    <ul class="klist">
+      <li><b>We don’t know what is in most packaging.</b> Additives are rarely listed, and the same item can contain different chemicals depending on the supplier.</li>
+      <li><b>Most chemicals have no hazard data.</b> For thousands of plastic chemicals there is no public information on whether they are safe <span class="rn">[120]</span>.</li>
+      <li><b>Exposure is hard to trace.</b> People are exposed through food, dust, water and air, from plastics and from other sources, so a single law’s effect on health cannot be calculated reliably.</li>
+      <li><b>Recycling can carry chemicals along.</b> Additives in old products can end up in recycled plastic, which is one reason food-contact recycled plastic is tightly controlled.</li>
+    </ul>
+    <p>What policy can do: remove known chemicals of concern from products, require producers to disclose what is in their plastics, and design packaging for safe recycling. Chemicals of concern are one of the main disputes in the <a href="#" data-goto="treaty">UN plastics treaty</a> talks. See the <a href="#" data-goto="gaps">Data gaps</a> tab for what we still need to know.</p>
+  </section>
   <section class="panel" aria-labelledby="l4-h">
     <div><h2 id="l4-h">Vocabulary</h2><p class="sub">The words used in this simulator and in plastics legislation. Type to search.</p></div>
     <div class="seg"><input type="search" class="gsearch" id="gloss-q" placeholder="Search, e.g. mass balance, EPR, CRV" aria-label="Search vocabulary"><span class="note" id="gloss-count"></span></div>
@@ -1262,7 +1299,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.8rem}
     <p class="note" id="fb-msg2"></p>
   </form>
 </dialog>
-<footer><span class="ver">Version 2026.12.05</span> · © 2026 George W. Huber. All rights reserved; reuse of the code or content requires written permission. · <a href="#" data-fb="1">Send feedback or data</a><span id="ghlinks"></span> · Plastic Policy Simulator · built for CBE 562, Plastic Recycling, University of Wisconsin–Madison (Prof. George W. Huber). A teaching and screening tool, not a regulatory analysis. Values marked "assumption" are estimates; see the ranges and the expert section.</footer>
+<footer><span class="ver">Version 2026.12.08</span> · © 2026 George W. Huber. All rights reserved; reuse of the code or content requires written permission. · <a href="#" data-fb="1">Send feedback or data</a><span id="ghlinks"></span> · Plastic Policy Simulator · built for CBE 562, Plastic Recycling, University of Wisconsin–Madison (Prof. George W. Huber). A teaching and screening tool, not a regulatory analysis. Values marked "assumption" are estimates; see the ranges and the expert section.</footer>
 </div>
 
 <script>
@@ -1634,7 +1671,7 @@ function addRates(S, p) {
   return S;
 }
 // ---------- household time spent rinsing, sorting and carrying waste (minutes per week) ----------
-const HHTIME_A = { base: 16, payt: 3, sort: 20, pet: 5, wage: 6, hh: 2.9 };
+const HHTIME_A = { base: 16, payt: 2, sort: 8, pet: 2, wage: 6, hh: 2.9 };   // Korea-style total 28 min/week, set to match Statistics Korea's 2019 Time Use Survey (activity 433)
 // ---------- UN plastics treaty outcomes by 2040 (OECD 2024, Policy Scenarios for Eliminating Plastic Pollution by 2040) ----------
 const TREATY = {
   none: { n: 'No treaty (current policies)', use: 736, mis: 119, leak: 30, stock: 300, ghg: 2.8, rec: '6% of plastic use is recycled', gdp: '—', note: 'OECD Baseline: plastic use, waste and leakage keep growing.' },
@@ -1644,7 +1681,7 @@ const TREATY = {
 };
 function addHousehold(S, p) {
   const X = HHTIME_A, paytF = (+p.payt || 0) / 100, enf = (+p.sortEnf || 0) / 100;
-  const min = X.base + X.payt * paytF + X.sort * enf + (p.petSep ? X.pet : 0), hrs = min * 52 / 60, hhM = M.REGIONS[curRegion].pop / X.hh;
+  const min = X.base + X.payt * paytF + X.sort * enf + (p.petSep ? X.pet : 0), hrs = min * 52 / 60, hhM = M.REGIONS[curRegion].pop / ({ CA: 2.86, OR: 2.43, CO: 2.45, WI: 2.35 }[curRegion] || X.hh);
   S.hhTime = { min, hrs, val: hrs * X.wage, stateHrs: hrs * hhM, stateVal: hrs * X.wage * hhM };   // million hours and $M a year statewide
   return S;
 }
@@ -1716,7 +1753,7 @@ function kpis(S) {
     ['Packaging recycled (physical)', (S.physRecRate * 100).toFixed(1) + '%', 'of plastic packaging made into new resin', delta(S.physRecRate * 100, B.physRecRate * 100, false, f1, ' pts'), 'st'],
     ['Cost of packaging', '$' + f0(S.cost.perPerson), 'per person per year', delta(S.cost.perPerson, B.cost.perPerson, true, v => '$' + f2(v)), 'st'],
   ];
-  $('kpis').innerHTML = items.map(([t, v, u, d, g]) => `<div class="kpi"><div class="kt"><span class="ktag ${g}">${g === 'gl' ? 'Global' : 'State'}</span>${lvl(t)}</div><div class="eyebrow">${t}</div><div class="v">${v}</div><div class="u">${u}</div>${d}</div>`).join('');
+  $('kpis').innerHTML = items.map(([t, v, u, d, g]) => `<div class="kpi"><div class="kt"><span class="ktag ${g}">${g === 'gl' ? 'Global' : 'State'}</span>${lvl(t)}</div><div class="eyebrow">${t}</div><div class="v">${v}</div><div class="u">${u}</div>${d}${srcHTML(t)}</div>`).join('');
 }
 
 function insights(S) {
@@ -2251,6 +2288,9 @@ const EXPERIMENTS = [
     a: S => `Packaging cost changes by ${sgn((S.cost.total - BASE.cost.total) / POP() * 2.9, v => '$' + f0(v))} a year for a household of 2.9, and converter jobs by ${sgn(S.econ.convJobs - BASE.econ.convJobs)}. Physical packaging recycling rises from ${(BASE.physRecRate * 100).toFixed(0)}% to ${(S.physRecRate * 100).toFixed(0)}%.` },
 ];
 const GLOSSARY = [
+  ['Health', 'Additive', 'A chemical added to plastic to change its properties: plasticizers make it soft, flame retardants slow burning, stabilizers protect it from heat and light, colorants give it color.', 'Learn tab: Chemicals in plastics and health'],
+  ['Health', 'Chemical of concern', 'A chemical that is hazardous (toxic, hormone-disrupting, carcinogenic) or that persists, builds up in living things or moves easily in water.', 'Learn tab: Chemicals in plastics and health'],
+  ['Health', 'Endocrine disruptor', 'A chemical that interferes with the body’s hormones. Some phthalates, bisphenols, flame retardants and PFAS are endocrine disruptors.', 'Learn tab: Chemicals in plastics and health'],
   ['UN treaty', 'INC', 'Intergovernmental Negotiating Committee: the UN body of member countries negotiating the plastics treaty since 2022. Sessions are numbered INC-1, INC-2 and so on; INC-5 has been held in parts (5.1 to 5.4).', 'UN treaty tab'],
   ['UN treaty', 'Primary plastic polymers', 'New plastic resin made from oil, gas or coal, as opposed to recycled (secondary) plastic. Limits on their production are the most disputed part of the treaty.', 'UN treaty tab'],
   ['UN treaty', '40×40', 'A 2024 proposal by Rwanda and Peru to cut global production of primary plastic polymers 40% below 2025 levels by 2040.', 'UN treaty tab'],
@@ -2441,7 +2481,7 @@ const GAPS = [
     need: 'A statewide inventory of microplastic sources and amounts.',
     who: 'OPC, DTSC (which began adding microplastics to its Candidate Chemicals List in 2025), and CARB.' },
   { t: 'How much time does sorting cost households, and does it last?', u: 2, p: 2,
-    know: () => `A 2005 Seattle survey found about 16 minutes a week. Nobody has measured the extra time South Korea-style sorting takes in U.S. homes; this simulator assumes about 28 more minutes a week, worth about $${f0(RUN(PRESETS.korea).hhTime.val - BASE.hhTime.val)} per household per year. Korea’s gains from pay-as-you-throw may have faded after a few years (Park and Lah 2015).`,
+    know: () => `A 2005 Seattle survey found about 16 minutes a week on recycling. Korea’s national time-use survey (2019) found that on a given day about 5% of men and 9% of women spent about 20 minutes “separating and throwing out garbage,” roughly 20–30 minutes a week per household; time diaries may miss short tasks. Nobody has measured the extra time Korea-style sorting would take in U.S. homes. This simulator uses 28 minutes in total (12 more than today), worth about $${f0(RUN(PRESETS.korea).hhTime.val - BASE.hhTime.val)} per household per year. Korea’s gains from pay-as-you-throw may have faded after a few years (Park and Lah 2015).`,
     why: 'Household time is a real cost that never shows up in budgets. It decides whether sorting mandates are cheaper than paying MRFs to sort, and whether people keep sorting once the rules are new.',
     need: 'Time-use diaries before and after sorting rules; long-term data on capture and contamination in towns that adopt pay-as-you-throw or mandatory sorting; surveys of apartment residents.',
     who: 'The National Academies (2025) called for this; U.S. EPA, state recycling agencies, The Recycling Partnership, and Korean researchers.', set: { payt: 100, sortEnf: 100, petSep: true, bag: 'sb1053', eprRecycle: 50, eprCompliance: 60, rcMandate: 3 }, lab: 'Try the South Korea-style system' },
@@ -2450,6 +2490,11 @@ const GAPS = [
     why: 'Whether the world limits new plastic or only manages waste changes how much plastic reaches the ocean far more than any one state law.',
     need: 'Independent models that test the actual draft treaty text; country data on plastic production, trade and waste; tracking of how countries implement what they sign.',
     who: 'OECD, UNEP, the International Science Council expert group on plastics, and university groups.', set: { treaty: 'ambition' }, lab: 'Try a full life-cycle treaty' },
+  { t: 'Which chemicals are in plastic packaging, and how much reaches people?', u: 3, p: 3,
+    know: () => 'More than 16,000 chemicals are found in plastics and about 4,200 are of concern, but most products do not list their additives and thousands of chemicals have no hazard data (PlastChem 2024). For just four chemical groups, U.S. disease costs were about $249 billion in 2018 (Trasande et al. 2024).',
+    why: 'Without knowing what is in packaging and how much people absorb from it, the simulator cannot say how a ban, a recycled-content rule or a material switch changes health.',
+    need: 'Disclosure of additives by product; leaching tests for food-contact packaging, including recycled plastic; biomonitoring linked to sources of exposure; hazard data for untested chemicals.',
+    who: 'PlastChem, U.S. EPA and FDA, CDC biomonitoring (NHANES), state chemical programs, and university toxicology groups.' },
 ];
 const gapPri = g => g.u + g.p >= 5 ? ['hi', 'High'] : g.u + g.p >= 4 ? ['md', 'Medium'] : ['lo', 'Low'];
 function gaps() {
@@ -2492,7 +2537,7 @@ function korea() {
   $('kr-ca-rate').textContent = `This model: ${pc(B.physRecRate)} of ${RN()}'s plastic packaging physically recycled; U.S. plastic overall about 9% (EPA 2018)`;
 }
 // ---------- feedback by email (subject tag [PPS-FEEDBACK] for filtering) ----------
-const APP_VERSION = '2026.12.05', FB_TO = 'gwhuber@wisc.edu';
+const APP_VERSION = '2026.12.08', FB_TO = 'gwhuber@wisc.edu';
 const FB_TAG = { data: 'DATA', error: 'ERROR', idea: 'IDEA', comment: 'COMMENT' };
 const TAB_NAME = { story: 'The story', sim: 'Simulator', score: 'Scorecard', learn: 'Learn', korea: 'South Korea', dev: 'Developing world', treaty: 'UN treaty', gaps: 'Data gaps', brief: 'Bill brief' };
 function openFeedback(o) {
@@ -2671,7 +2716,7 @@ const everyday = t => `≈ ${f0(t * 1e6 / (POP() * 1e6))} g per person, ${t >= 2
 // ---------- confidence ratings (author's judgment, matched to result titles) ----------
 const CONF_LV = [
   [/UN plastics treaty/i, 'm', 'UN plastics treaty scenarios', 'Taken from OECD (2024) model projections to 2040; they depend on assumptions about growth, policy stringency and enforcement, and the treaty text is still being negotiated.'],
-  [/Household sorting time|sorting time/i, 'l', 'Household sorting time', 'Starts from one 2005 Seattle survey (16 minutes a week); the extra minutes for South Korea-style sorting and the $6/hour value of time are assumptions. The National Academies (2025) call for better data on household time.'],
+  [/Household sorting time|sorting time/i, 'l', 'Household sorting time', 'Starts from one 2005 Seattle survey (16 minutes a week). The Korea-style total (28 minutes) is matched to Korea’s 2019 national time-use survey, which may miss short tasks; the $6/hour value of time is an assumption. The National Academies (2025) call for better data on household time.'],
   [/Bio-based|compostable/i, 'l', 'Bio-based and compostable plastics', 'Life-cycle emissions of bio-based plastics range from below zero to above fossil plastic depending on crops and land use; how often compostables reach a composter and how they behave in landfills are poorly measured.'],
   [/world's ocean|Global plastic to ocean/i, 'l', 'Plastic entering the world’s ocean', 'Published estimates range from about 1 to 11 Mt a year depending on the study and what is counted (Meijer, OECD, Pew).'],
   [/Programs abroad/i, 'l', 'Programs abroad', 'How much aid and interceptors capture, and how much uncollected plastic would have reached the sea, are uncertain by about 2 times either way.'],
@@ -2694,6 +2739,39 @@ const LVW = { h: 'Well measured', m: 'Fairly sure', l: 'Rough estimate' };
 const LVD = { h: 'High confidence: measured data, or several studies that agree within about 25%.', m: 'Medium confidence: likely right within about a factor of 2.', l: 'Low confidence: a rough estimate that could be off by more than a factor of 2.' };
 function lvl(title) { const c = CONF_LV.find(x => x[0].test(title)); return c ? `<span class="lvwrap"><button type="button" class="lvl ${c[1]}" aria-expanded="false" title="Tap to see why">${LVW[c[1]]}</button><span class="lvwhy" hidden><b>${LVD[c[1]]}</b> ${c[3]}</span></span>` : ''; }
 document.addEventListener('click', e => { const b = e.target.closest('button.lvl'); if (!b) return; const w = b.nextElementSibling; if (!w) return; const open = w.hidden; w.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
+
+
+// ---------- where each number comes from (static, no AI) ----------
+const SRC = [
+  [/plastic reaching the ocean$|plastic to ocean$/, 'Two pathways. Litter: about 2% of plastic used in the state is littered, and a small share of that (0.28%) reaches the sea, calibrated so the U.S. total matches river estimates (about 2,400 t a year). Exports: scrap sent abroad × share thrown away there × share mismanaged × share reaching the sea. Deposits, storm-drain capture and export bans change these flows.', ['Litter', 'Litter pathway', 'Exported scrap', 'Storm-drain trash capture', 'Deposit → redemption', 'Sources of ocean plastic'], [2, 4]],
+  [/CO₂ emissions$|^GHG, materials/, 'Tonnes of each packaging material made and thrown away in the state, multiplied by the emissions to make 1 kg of it and to landfill, burn or recycle it.', ['California plastic put on market', 'Virgin plastic', 'Mechanical recycling', 'Glass', 'Aluminum', 'Paper substitutes', 'Pyrolysis', 'Landfill / incineration'], []],
+  [/^Cost to households$|^Cost of packaging$/, 'The yearly cost of all packaging and programs in the state, divided by its population and multiplied by people per household. Assumes the costs are passed on to shoppers.', ['Cost of plastic packaging', 'Substitute sales', 'Reuse and source reduction', 'EPR fees', 'Mitigation fund', 'Recycled-content premium', 'Deposit costs', 'Plastic tax response'], [119]],
+  [/^Waste-management jobs$/, 'Tonnes collected, sorted, recycled, landfilled or burned in the state, multiplied by the jobs per thousand tonnes at each stage.', ['Recycling jobs by stage (per kt)', 'Disposal jobs'], []],
+  [/^Plastic converter jobs$/, 'Plastic products made for the state, multiplied by national jobs and sales per tonne for plastic product makers.', ['Plastic converter jobs and sales', 'Converter wages'], []],
+  [/^Plastic waste per person$/, 'All plastic thrown away in the state each year (packaging and durable products), divided by its population.', ['Plastic waste per person', 'California plastic put on market'], []],
+  [/^Virgin plastic demand$|^Glass \+ aluminum/, 'Material flows for the state: plastic put on the market minus what is recycled, and the glass, aluminum and paper that replace any banned or shifted plastic.', ['California plastic put on market', 'Glass containers, aluminum cans', 'Paper and cardboard packaging', 'Recycling rates today'], []],
+  [/^Packaging recycled/, 'Recycled plastic actually made, divided by plastic packaging used. Deposits, producer targets and recycled-content rules raise it.', ['Recycling rates today', 'Mechanical recycling', 'Deposit → redemption'], []],
+  [/laundry fibers$|^Laundry microfibers/, 'Fibers shed by washing synthetic clothes in the state, minus what washer filters and wastewater plants catch.', ['Laundry microfibers', 'Washer filters', 'Wastewater filtration'], []],
+  [/tire particles$|^Tire particles to waterways/, 'Tire wear per person × population, times the share washed into waterways, minus what tire standards and stormwater filters remove.', ['Tire wear', 'Tire wear standard', 'Stormwater biofilters'], []],
+  [/^Microplastics to waterways/, 'Tire particles plus laundry fibers reaching the state’s waterways.', ['Tire wear', 'Laundry microfibers'], []],
+  [/^Household sorting time$/, 'Minutes a week a household spends rinsing, sorting and carrying waste and recycling. The starting value comes from a Seattle survey; the Korea-style total (28 minutes a week) is matched to Korea’s national time-use survey.', ['Household sorting time', 'Pay-as-you-throw', 'Mandatory sorting with enforcement', 'Separate clear PET bags'], [124, 125]],
+  [/^Bio-based/, 'Plastic packaging covered by the bio-based and compostable rules, with assumed emissions, costs and what happens to compostable items after use.', ['Bio-based plastic', 'Compostable items', 'Compostables in landfill and compost'], []],
+  [/^Plastic entering the world's ocean$|^Global plastic to ocean$/, 'A published world estimate. You choose which in lever section 10: rivers to the ocean (Meijer et al. 2021), to rivers, lakes and ocean (OECD 2022), or to the ocean (Pew and SYSTEMIQ 2020). They differ more than tenfold.', ['World plastic waste'], [2, 1, 19]],
+  [/^Programs abroad$/, 'Money spent abroad ÷ cost per tonne collected or intercepted, times the share of that plastic that would otherwise reach the sea.', ['Collection aid', 'Interceptors', 'Ocean cleanup'], []],
+  [/UN plastics treaty/, 'OECD (2024) model projections for the world in 2040 under different kinds of treaty. Not calculated by this simulator.', ['UN treaty scenarios to 2040'], []],
+  [/tire wear worldwide/, 'Published estimates of world tire wear and the share reaching the ocean.', ['World tire wear'], []],
+  [/textile fibers worldwide/, 'Published estimates of microfibers reaching the world’s ocean from washing clothes.', ['World textile microfibers'], []],
+];
+const SRC_OPEN = new Set();
+function srcHTML(title) {
+  const m = SRC.find(x => x[0].test(title)); if (!m) return '';
+  const rows = m[2].map(n => ASSUMP.find(a => a[0] === n)).filter(Boolean);
+  const nums = new Set(m[3]); rows.forEach(a => String(a[3]).split(/[,\s]+/).forEach(x => { if (/^\d+$/.test(x)) nums.add(+x); }));
+  const refs = [...nums].filter(n => REFS[n - 1]).sort((a, b) => a - b).map(n => { const r = REFS[n - 1]; return `<li><span class="rn">[${n}]</span> ${r[0]}${r[1] ? ` <a href="${r[1]}" target="_blank" rel="noopener">Open</a>` : ''}</li>`; }).join('');
+  const key = title.replace(/"/g, ''), open = SRC_OPEN.has(key);
+  return `<div class="srcw"><button type="button" class="srcbtn" data-src="${key}" aria-expanded="${open}">Where does this number come from?</button><div class="srcbox"${open ? '' : ' hidden'}><p><b>How it is calculated.</b> ${m[1]}</p>${rows.length ? `<p><b>Inputs used</b></p><ul class="srcin">${rows.map(a => `<li><b>${a[0]}:</b> ${a[1]}. <span class="srcbasis">Basis: ${a[2]}</span></li>`).join('')}</ul>` : ''}${refs ? `<p><b>Sources</b></p><ol class="srcrefs">${refs}</ol>` : ''}<p class="note">All inputs and sources are also listed under “For experts” at the bottom of the Simulator tab.</p></div></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('.srcbtn'); if (!b) return; const box = b.nextElementSibling, open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) SRC_OPEN.add(b.dataset.src); else SRC_OPEN.delete(b.dataset.src); });
 
 // ---------- plain-language summary and cost by policy ----------
 const CORE_IDS = ['ban', 'subFiber', 'bag', 'straw', 'deposit', 'eprReduce', 'eprRecycle', 'rcMandate', 'tax', 'capture', 'exportBan'];
@@ -2830,7 +2908,7 @@ function headline(S) {
   gl.push(['Microplastics: textile fibers worldwide', '200–500 kt', "per year into the world's ocean from washing synthetic clothes", '<span class="delta flat">not changed by state levers</span>', '',
     `Laundry is 16–35% of the microplastics released to the ocean (EEA 2022), equal to ${f0(20000 / Math.max(1, S.globalOcean))}–${f0(50000 / Math.max(1, S.globalOcean))}% of the larger plastic entering the world's ocean in the estimate above. About 2.9 Mt of fibers from washing clothes reached water between 1950 and 2016 (Gavigan et al. 2020).`]);
   const CORE = /plastic reaching the ocean$|CO₂ emissions$|^Cost to households$|^Waste-management jobs$|^Plastic entering the world's ocean$/;
-  const card = ([t, v, unit, d, r, w, x]) => `<div class="hcard${CORE.test(t) ? '' : ' adv'}"><div class="eyebrow">${t}</div>${lvl(t)}<div class="hv">${v}</div><div class="u">${unit}</div>${d}${x || ''}<div class="hr">${r.replace(/^Range:\s+(kt\s+)?(?=<span)/, '')}</div><p class="hw">${w}</p></div>`;
+  const card = ([t, v, unit, d, r, w, x]) => `<div class="hcard${CORE.test(t) ? '' : ' adv'}"><div class="eyebrow">${t}</div>${lvl(t)}<div class="hv">${v}</div><div class="u">${unit}</div>${d}${x || ''}<div class="hr">${r.replace(/^Range:\s+(kt\s+)?(?=<span)/, '')}</div><p class="hw">${w}</p>${srcHTML(t)}</div>`;
   $('headline').innerHTML = hsum(S) + `<div class="hgroup"><header><span class="gtag">State regulations · ${RN()}</span><h2>What ${RN()}'s own laws change</h2><p class="note">From the state levers: bans, bags, deposits, EPR, mandates, pyrolysis, taxes, litter and exports.</p></header><div class="hcards">${cards.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics</b> (pieces smaller than 5 mm): about ${f1(S.tire.water + S.mf.water)} kt a year reach ${RN()}’s waterways, ${f1(S.tire.water)} kt from tires and ${f0(S.mf.water * 1000)} t from laundry. Levers: sections 6 and 7.</div>${cards.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>` +
     `<div class="hgroup glob"><header><span class="gtag">Global</span><h2>The world's ocean</h2><p class="note">World totals and the global levers: collection aid, river interceptors and ocean cleanup.</p></header><div class="hcards">${gl.filter(c => !/^Microplastics/.test(c[0])).map(card).join('')}<div class="hsep"><b>Microplastics worldwide</b> (pieces smaller than 5 mm)</div>${gl.filter(c => /^Microplastics/.test(c[0])).map(card).join('')}</div></div>`;
 }
@@ -2983,8 +3061,9 @@ function story() {
     { h: 'For ocean plastic, money goes much further at the source.',
       p: (() => { const g = n => cl.find(o => o.label.startsWith(n)), $t = o => o && o.v > 0 ? '$' + (o.v >= 1e6 ? f1(o.v / 1e6) + ' million' : f0(o.v)) : 'n/a';
         const ins = cl.filter(o => !['River', 'Collection', 'Ocean'].some(n => o.label.startsWith(n)) && o.v > 0).map(o => o.v);
-        return `Counting each policy's full cost against the ocean plastic it prevents, river interceptors cost about ${$t(g('River'))} per tonne and collection aid in high-leakage cities about ${$t(g('Collection'))}. Measures at home cost ${$t({ v: Math.min(...ins) })} to ${$t({ v: Math.max(...ins) })} per tonne. In-state laws have other goals too, such as recycling and less litter at home, so this is not their only test.`; })(),
-      v: hbars(cl.sort((a, b) => (a.v || 1e12) - (b.v || 1e12)), { aria: 'Cost per tonne of ocean plastic avoided', log: true, l: 160 }), cap: 'Dollars per tonne of ocean plastic avoided (log scale). Ocean cleanup is per tonne removed from the sea.',
+        const bn = g('Ban 25%'), cm = o => o.cost >= 1000 ? '$' + f1(o.cost / 1000) + ' billion' : '$' + f0(o.cost) + ' million';
+        return `Divide what a policy costs each year by the tonnes of plastic it keeps out of the ocean. River interceptors cost about ${$t(g('River'))} per tonne and collection aid in high-leakage cities about ${$t(g('Collection'))}. Laws at home cost ${$t({ v: Math.min(...ins) })} to ${$t({ v: Math.max(...ins) })} per tonne${bn && bn.v > 0 ? `: banning 25% of packaging costs about ${cm(bn)} a year, mostly for the paper, glass and aluminum that replace the plastic, and keeps about ${f0(bn.t)} t a year out of the ocean, or ${$t(bn)} per tonne` : ''}. The high numbers are real, not a typo. Most of a state's ocean plastic comes from exported scrap and litter, so a packaging ban buys mainly other things, such as less plastic used. Ocean plastic is not the only test for a law at home.`; })(),
+      v: hbars(cl.sort((a, b) => (a.v || 1e12) - (b.v || 1e12)), { aria: 'Cost per tonne of ocean plastic avoided', log: true, l: 160 }), cap: 'Dollars per tonne of ocean plastic avoided = yearly cost ÷ tonnes a year kept out of the ocean (log scale; M = million). Ocean cleanup is per tonne removed from the sea. The full cost of each policy is counted, although most policies at home also do other things.',
       btn: ['Open the scorecard', () => showTab('score')] },
     { h: 'Now build your own bill.', p: 'Pick a state, move the levers, name your bill and get a one-page brief you can copy into an email or document. Every number has a range and a source.',
       v: '', btn: ['Open the simulator', () => showTab('sim')] },
@@ -3133,7 +3212,7 @@ const ASSUMP = [
   ['Pay-as-you-throw', 'At 100%: 5% less plastic packaging bought; 8% of uncollected rigid plastic captured; 5% more litter from illegal dumping; $3 per household per year', 'EPA/SERA 2006: about 17% less disposal (about 6 points recycling, 5 yard waste, 6 source reduction); illegal dumping a problem in about 20% of towns, mostly short-lived. Korea: waste fell 16.6% and recycling rose from 15.7% to 43% from 1994 to 2001 (Ministry of Environment 2003), though the effect may have faded (Park and Lah 2015)', '66, 67, 68'],
   ['Mandatory sorting with enforcement', 'At 100%: 22% of uncollected rigid plastic captured; reclaimer yield 85% → 90%; litter −5%; $15 per household per year', 'Assumption guided by Korea’s high collection of sorted plastic and fines of up to ₩1,000,000; plastic film is not added because much of the film Korea collects is burned for energy', '72, 73, 74'],
   ['Separate clear PET bags', 'Catch 30% of bottles not returned for deposit (45% with enforcement); collection cost at the EPR net cost per tonne', 'Assumption; Korea mandated separate clear-PET collection in 2020–2021', '72, 76'],
-  ['Household sorting time', '16 min/week today; +3 (pay-as-you-throw), +20 (enforced sorting), +5 (clear PET); time valued at $6/hour; 2.9 people per household', 'Seattle household survey (Larson et al. 2005); Danish households value sorting time at €2.8–6.3/hour (Nainggolan et al. 2019); extra minutes are assumptions', '69, 78, 79'],
+  ['Household sorting time', '16 min/week today; +2 (pay-as-you-throw), +8 (enforced sorting), +2 (clear PET), 28 min/week with all three; time valued at $6/hour', 'Seattle household survey (Larson et al. 2005). Korea-style total matched to Statistics Korea’s 2019 Time Use Survey: 5.2% of men and 8.6% of women spent about 20 min a day separating and throwing out garbage, about 23 min/week per household of 2.3 people, rounded up because diaries miss short tasks. Danish households value sorting time at €2.8–6.3/hour (Nainggolan et al. 2019)', '69, 78, 79, 124, 125'],
   ['Bio-based plastic', '1.0 kg CO₂e/kg to make vs 1.9 for fossil; $1,000/t extra; world output 1.67 Mt/yr (2.31 Mt capacity at 72% use)', 'Assumption: published life-cycle values range from below zero to above fossil plastic (Walker & Rothman 2020); market from European Bioplastics 2025', '59, 60'],
   ['Compostable items', '10% of plastic packaging eligible; $1,500/t extra; 18% of households can compost them; half sorted correctly; 5% end up in recycling', 'Composting access from the Sustainable Packaging Coalition (2025); other values are assumptions', '61'],
   ['Compostables in landfill and compost', '10% of landfilled PLA breaks down, half the methane escapes (0.33 kg CH₄/kg, GWP 28); each kg composted carries 2 kg of food scraps that avoid 0.5 kg CO₂e/kg', 'Methane stoichiometry from the CBE 562 Lecture 11 worked example; fractions are assumptions', '62'],
@@ -3259,6 +3338,12 @@ const REFS = [
   ['Reuters, via RNZ (16 August 2025). UN plastics pollution talks a flop, some blame tough US stance.', 'https://www.rnz.co.nz/news/world/570161/un-nations-plastics-pollution-talks-a-flop-some-blame-tough-us-stance'],
   ['International Science Council (2026). How the ISC Expert Group is bringing science to the next round of plastic treaty talks.', 'https://council.science/blog/science-next-plastic-treaty-talks/'],
   ['U.S. Census Bureau. QuickFacts: persons per household, 2019–2023 (American Community Survey 5-year estimates).', 'https://www.census.gov/quickfacts/fact/table/CA,OR,CO,WI/HSD310223'],
+  ['Wagner, M. et al. (2024). State of the science on plastic chemicals: identifying and addressing chemicals and polymers of concern (PlastChem report). 16,000+ chemicals in plastics; about 4,200 of concern.', 'https://doi.org/10.5281/zenodo.10701706'],
+  ['Trasande, L., Krithivasan, R., Park, K., Obsekov, V. and Belliveau, M. (2024). Chemicals used in plastic materials: an estimate of the attributable disease burden and costs in the United States. Journal of the Endocrine Society 8(2), bvad163.', 'https://pubmed.ncbi.nlm.nih.gov/38213907/'],
+  ['Zoeller, R. T. (2024). The price we pay for the convenience of plastics. Journal of the Endocrine Society 8(4), bvae022 (about 1.22% of U.S. GDP).', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10887449/'],
+  ['NYU Langone Health (Sept. 22, 2025). Scientists call for urgent action to reduce children’s plastic exposure (Trasande et al., review in The Lancet Child & Adolescent Health).', 'https://nyulangone.org/news/scientists-call-urgent-action-reduce-childrens-plastic-exposure'],
+  ['Statistics Korea (2020). 2019 Time Use Survey (생활시간조사), activity 433 “separating and throwing out garbage” (쓰레기 분리 및 버리기): 5.2% of men and 8.6% of women did it on the diary day, for about 21 and 20 minutes. KOSIS table.', 'https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_2019_004_1TM1021X'],
+  ['Kim, S. Y. (Seoul National University School of Law). 초저출생 사회, 여성은 왜 비혼과 비출산을 선택하는가 (table 1 reproduces the 2019 Time Use Survey values for activity 433).', 'https://law.snu.ac.kr/data/hb_award/08/hb_award_08__Kim_Soo_Young_v1.1.pdf'],
 ];
 function staticTables() {
   $('conf-table').innerHTML = `<thead><tr><th>Estimate</th><th>Confidence</th><th>Why</th></tr></thead><tbody>` + CONF_LV.map(c => `<tr><td>${c[2]}</td><td><span class="lvl ${c[1]}">${LVW[c[1]]}</span> (${LVN[c[1]].toLowerCase()})</td><td>${c[3]}</td></tr>`).join('') + '</tbody>';
